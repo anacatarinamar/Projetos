@@ -72,7 +72,7 @@ textarea{min-height:88px;resize:vertical;line-height:1.45}
 .day.today{border-color:var(--blue);box-shadow:inset 0 3px 0 var(--blue)}
 .day h4{margin:0;font:600 14px Outfit,sans-serif;display:flex;justify-content:space-between;color:var(--mute)}
 .day h4 b{color:var(--ink);font-size:20px}
-.chip{all:unset;box-sizing:border-box;cursor:pointer;display:block;border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.3;background:var(--beige);border-left:4px solid var(--c,var(--sand))}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;display:block;border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.3;background:var(--beige);border-left:4px solid var(--c,var(--sand))}
 .chip:hover{filter:brightness(.97)}
 .chip:focus-visible{outline:2px solid var(--blue)}
 .chip i{font-style:normal;display:block;color:var(--mute);font-size:12px}
@@ -140,7 +140,7 @@ dialog::backdrop{background:rgb(30 25 15/.45)}
 .toast button{all:unset;cursor:pointer;font-weight:700;color:light-dark(#bcd3ea,#3e6990);padding:4px 8px}
 .weeknav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .weeknav strong{font:600 18px Outfit,sans-serif;padding:0 6px;white-space:nowrap}
-.seg{display:inline-flex;background:var(--beige);border-radius:999px;padding:3px}
+.seg{display:inline-flex;flex-wrap:wrap;max-width:100%;background:var(--beige);border-radius:20px;padding:3px}
 .seg button{all:unset;cursor:pointer;padding:6px 14px;border-radius:999px;font-size:14px;min-height:30px;display:flex;align-items:center}
 .seg button[aria-pressed=true]{background:var(--surf);font-weight:600}
 .stepper{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px;margin-bottom:18px}
@@ -173,7 +173,39 @@ dialog::backdrop{background:rgb(30 25 15/.45)}
 .time{font:600 15px Outfit,sans-serif;color:var(--mute)}
 .hero15{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:var(--blue-s);border-radius:16px;padding:18px 20px;margin-bottom:14px}
 .hero15 h2{font-size:20px}
+.side{overflow:auto}
+.busy{position:fixed;inset:auto auto 20px 50%;transform:translateX(-50%);margin:0;background:var(--surf);color:var(--ink);border:1px solid var(--line);box-shadow:0 10px 30px rgb(0 0 0/.18);border-radius:999px;padding:6px 6px 6px 16px;gap:12px;align-items:center;font-size:14px;z-index:10;display:none;max-width:calc(100% - 24px)}
+.busy.on{display:flex}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--blue);flex:none;animation:rot 1s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.toast{top:auto;right:auto;margin:0;border:0;overflow:visible}
+.day.over{border-color:var(--blue);background:var(--blue-s)}
+.chip.dragging{opacity:.4}
+.chip[draggable=true]{cursor:grab;-webkit-user-drag:element}
+.glist{display:grid;gap:12px}
+.ilist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.gcard{display:grid;gap:10px}
+.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.idea{display:grid;gap:10px;align-content:start;border-left:5px solid var(--c)}
+.ihead{display:flex;gap:8px;justify-content:space-between;align-items:flex-start}.ihead>div:first-child{flex:1}
+.ganchos{margin:0;padding-left:18px;font-size:14px;display:grid;gap:2px}
+.howto{margin:8px 0 0;padding-left:20px;display:grid;gap:2px}
+.aiout{white-space:pre-wrap;background:var(--blue-s);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5}
+.warn{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.warn li{background:var(--beige);border-radius:10px;padding:10px 12px;font-size:14px}
+details summary{cursor:pointer;font-weight:500;font-size:14px}
+.inl{display:flex;align-items:center;gap:8px;font-weight:500}
+.inl input[type=checkbox]{width:20px;min-height:20px;height:20px;accent-color:var(--blue)}
+.inl select{width:auto}
+.lbl{font-weight:500;font-size:14px}
+.mini-sel{width:auto;min-height:36px;padding:4px 10px;font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.welcome{display:grid;gap:14px;background:var(--blue-s);border-radius:16px;padding:22px;margin-bottom:20px}
+.wopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.wopts .opt{background:var(--surf)}
+.badge{display:flex;align-items:center;gap:6px}
 @media(max-width:600px){.wgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.side .sidefoot{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.sidefoot .badge{flex-basis:100%}}
 @media(prefers-reduced-motion:no-preference){.view{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
 @media(max-width:1050px){.week{grid-template-columns:repeat(4,minmax(0,1fr))}.kan{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;padding:14px 16px;gap:10px;border-right:0;border-bottom:1px solid var(--line)}nav{flex-direction:row;flex-wrap:wrap}nav a{padding:8px 12px}nav a span{font-size:14px}.sidefoot{grid-auto-flow:column;justify-content:start;align-items:center;padding:0;margin:0}.tools{grid-template-columns:minmax(0,1fr)}.tabs{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}}
@@ -187,6 +219,8 @@ dialog::backdrop{background:rgb(30 25 15/.45)}
     <div class="logo"><b>Não sei o que publicar esta semana</b><span>por Ana Catarina Martins</span></div>
     <nav id="nav" aria-label="Secções"></nav>
     <div class="sidefoot">
+      <span class="badge" id="aiState"></span>
+      <button class="btn sm ghost" id="demoBtn" type="button">Ver exemplo</button>
       <button class="btn sm" id="bkBtn" type="button">Cópia de segurança</button>
       <span id="saved">Guardado neste navegador</span>
     </div>
@@ -195,7 +229,8 @@ dialog::backdrop{background:rgb(30 25 15/.45)}
 </div>
 
 <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
-<div class="toast" id="toast" role="status"><span id="toastMsg"></span><button id="toastUndo" type="button">Desfazer</button></div>
+<div class="busy" id="busy" popover="manual" role="status"><span class="spin" aria-hidden="true"></span><span id="busyMsg"></span><button class="btn sm" id="busyStop" type="button">Parar</button></div>
+<div class="toast" id="toast" role="status" popover="manual"><span id="toastMsg"></span><button id="toastUndo" type="button">Desfazer</button></div>
 
 <script>
 {
@@ -209,8 +244,8 @@ const ESTADOS=['Por desenvolver','Em criação','Agendado','Publicado'];
 const EST_COR=['var(--sand)','var(--blue)','color-mix(in srgb,var(--sage) 55%,var(--bg))','var(--sage)'];
 const CORES=['#8fa58a','#7f9fc0','#c9a46c','#c48a7c','#9d8fbf','#6fa3a0'];
 const CHECK={Reel:['Gancho escrito','Tópicos do guião','Gravado','Editado','Capa','Legenda','Agendado'],Carrossel:['Texto dos slides','Design','Revisão','Legenda','Agendado'],Post:['Imagem','Legenda','Agendado'],Stories:['Sequência definida','Criado','Publicado']};
-const ICONS={inicio:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',semana:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>',marca:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',estrategia:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',plano:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',estudio:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',ia:'<path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/>',biblioteca:'<path d="M5 4h4v16H5zM10 4h4v16h-4zM15 5l3.5-1 3 15.5-3.5 1z"/>'};
-const VIEWS=[['inicio','Início'],['semana','Semana em 15 min'],['marca','A minha marca'],['estrategia','Estratégia'],['plano','Plano semanal'],['estudio','Estúdio de ideias'],['ia','Assistente de IA'],['biblioteca','Biblioteca']];
+const ICONS={inicio:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',semana:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>',marca:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',estrategia:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',plano:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',estudio:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',ia:'<path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/>',biblioteca:'<path d="M5 4h4v16H5zM10 4h4v16h-4zM15 5l3.5-1 3 15.5-3.5 1z"/>',mes:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h2M11 13h2M15 13h2M7 17h2M11 17h2"/>',guardados:'<path d="M6 3h12v18l-6-4-6 4z"/>'};
+const VIEWS=[['inicio','Início'],['mes','Plano do mês'],['semana','Semana em 15 min'],['plano','Plano semanal'],['guardados','Guardados'],['biblioteca','Banco de ideias'],['estudio','Estúdio de ideias'],['marca','A minha marca'],['estrategia','Pilares'],['ia','Assistente de IA']];
 const SVG=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const I_COPY='<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>';
 const I_STAR='<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>';
@@ -240,18 +275,21 @@ function sample(){
       mk(1,'Carrossel','p3','Autoridade','Pão ao jantar','Comer pão ao jantar engorda? Vamos por partes','Agendado',5),
       mk(3,'Reel','p1','Alcance','Ler rótulos','3 coisas que eu olho primeiro num rótulo (e não é as calorias)','Em criação',2),
       mk(4,'Carrossel','p4','Conversão','Como é a primeira consulta','O que acontece na primeira consulta, passo a passo','Por desenvolver',0)]}},
-    ideias:[{id:uid(),texto:'"Posso comer fruta à noite?" Transformar em carrossel de mitos',fav:true,data:Date.now()},{id:uid(),texto:'Bastidores: como preparo o plano de cada cliente',fav:false,data:Date.now()-864e5},{id:uid(),texto:'Lanches para levar no carro, 5 opções sem frigorífico',fav:false,data:Date.now()-2*864e5}],
-    favPrompts:['semana']};
+    ideias:[normI({texto:'"Posso comer fruta à noite?"',angulo:'Carrossel de mitos: responder à dúvida e explicar que o que conta é o dia todo, não a hora.',formato:'Carrossel',objetivo:'Autoridade',pilar:'p3',ganchos:['Fruta à noite engorda? Vamos por partes','A pergunta que ouço todas as semanas'],prioridade:'Alta',fav:true,origem:'Escrita por mim'}),
+      normI({texto:'Uma tarefa ao domingo que resolve os jantares da semana',angulo:'Usar o mecanismo "só uma coisa" aplicado às refeições: 30 minutos ao domingo, sem planear ao pormenor.',formato:'Reel',objetivo:'Alcance',pilar:'p2',ganchos:['Faço só uma coisa ao domingo e os jantares ficam resolvidos','30 minutos ao domingo, 5 jantares tranquilos'],prioridade:'Alta',origem:'Guardado @exemplo.rotinas',saveId:'g1'}),
+      normI({texto:'Bastidores: como preparo o plano de cada cliente',angulo:'Mostrar o que acontece entre a primeira consulta e o plano, para quem tem receio de dietas iguais para todos.',formato:'Reel',objetivo:'Relação',pilar:'p4',ganchos:['O que acontece depois de saíres da consulta'],prioridade:'Média',origem:'Escrita por mim',data:Date.now()-864e5}),
+      normI({texto:'Lanches para levar no carro, 5 opções sem frigorífico',formato:'Carrossel',objetivo:'Alcance',pilar:'p2',prioridade:'Baixa',origem:'Estúdio',data:Date.now()-2*864e5})],
+    guardados:[{id:'g1',url:'',autor:'@exemplo.rotinas',tipo:'Reel',legenda:'A única coisa que faço ao domingo para a semana não fugir do controlo. Não é limpar a casa toda nem planear tudo ao minuto.',texto:'Começa com "Faço só uma coisa ao domingo". Mostra a pessoa a escrever 3 prioridades num papel e a colá-lo no frigorífico.',notas:'O gancho fez-me parar logo',estado:'Analisado',analise:'Gancho: promessa simples ("só uma coisa") que contraria a ideia de que é preciso fazer muito.\nEstrutura: problema conhecido, a ação única, o efeito na semana.\nEmoção: alívio, a sensação de que é possível.\nPorque funciona: é fácil de aplicar e dá vontade de guardar para domingo.',data:Date.now()-3*864e5},
+      {id:'g2',url:'',autor:'@exemplo.financas',tipo:'Carrossel',legenda:'5 frases que dizemos a nós próprias quando adiamos uma decisão. A terceira é a mais traiçoeira.',texto:'Slide 1: 5 frases que dizes quando adias\nSlide 2: "Para a semana começo"\nSlide 3: "Agora não é a altura certa"',notas:'Muitos comentários de pessoas a identificar-se',estado:'Novo',analise:'',data:Date.now()-864e5}],
+    meses:{},favPrompts:['semana']};
 }
-function blank(){return {sample:false,marca:{nome:'',area:'',oferta:'',cliente:'',dores:'',diferenca:'',tom:'',objetivos:'',crencas:'',provas:'',legendas:'',voz:''},pilares:[],semanas:{},ideias:[],favPrompts:[]}}
+function blank(){return {guardados:[],meses:{},_t:0,marca:{nome:'',area:'',oferta:'',cliente:'',dores:'',diferenca:'',tom:'',objetivos:'',crencas:'',provas:'',legendas:'',voz:''},pilares:[],semanas:{},ideias:[],favPrompts:[]}}
 
-let S;
-try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
-if(!S||typeof S!=='object')S=sample();
-S.marca={...blank().marca,...S.marca};
-let canStore=true;
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));canStore=true}catch(e){canStore=false}const el=document.getElementById('saved');el.textContent=canStore?'Guardado neste navegador':'Não foi possível guardar: exporta uma cópia'};
-window.claude?.hot?.snapshot?.(()=>S);
+let real;
+try{real=JSON.parse(localStorage.getItem(KEY))}catch(e){real=null}
+real=!real||typeof real!=='object'||real.sample?blank():norm(real);
+let S=real,demo=false,canStore=true;
+const save=()=>{if(demo){savedLabel();return}S._t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S));canStore=true}catch(e){canStore=false}dbPush();savedLabel()};
 
 let wk=thisWeek(), planMode='semana', tool='ganchos', lastOut=[], iaTema='', libQ='', libFav=false;
 const $=s=>document.querySelector(s);
@@ -264,7 +302,7 @@ const cliente=()=>M().cliente?M().cliente.split(/[,;]/)[0].trim():'quem te segue
 
 /* toast with undo */
 let undoFn=null,tt;
-function toast(msg,undo){$('#toastMsg').textContent=msg;undoFn=undo||null;$('#toastUndo').style.display=undo?'':'none';$('#toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('show'),5000)}
+function toast(msg,undo){const T=$('#toast');try{T.hidePopover?.();T.showPopover?.()}catch(e){}$('#toastMsg').textContent=msg;undoFn=undo||null;$('#toastUndo').style.display=undo?'':'none';$('#toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('show'),5000)}
 $('#toastUndo').onclick=()=>{undoFn?.();undoFn=null;$('#toast').classList.remove('show');save();render()};
 async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copiado')}catch(e){openDlg(`<header><h2>Copia o texto</h2><button class="btn sm" data-close>Fechar</button></header><p class="muted small">O navegador não deixou copiar automaticamente. Seleciona e copia.</p><textarea rows="10" readonly>${esc(t)}</textarea>`)}}
 
@@ -280,7 +318,12 @@ function vInicio(){
   const steps=[[!!(m.nome&&m.cliente&&m.oferta),'Descreve o teu negócio e cliente ideal','marca'],[!!m.voz,'Cria o teu guia de tom de voz','marca'],[S.pilares.length>=3,'Define pelo menos 3 pilares de conteúdo','estrategia'],[!!week(wk).foco,'Escolhe o foco desta semana','plano'],[n>0,'Planeia as publicações da semana','plano'],[n>0&&posts.every(p=>p.gancho),'Escreve um gancho para cada publicação','plano'],[n>0&&pub===n,'Publica tudo o que planeaste','plano']];
   const done=steps.filter(s=>s[0]).length;
   const h=new Date().getHours(), ola=h<12?'Bom dia':h<20?'Boa tarde':'Boa noite';
-  return `<div class="head"><div><h1>${ola}${m.nome?', '+esc(m.nome.split(' ')[0]):''}. Vamos planear?</h1><p>${week(wk).foco?'Foco da semana: '+esc(week(wk).foco):'Ainda não escolheste o foco desta semana.'}</p></div><a class="btn ${n?'pri':''}" href="#plano">Abrir o plano da semana</a></div>
+  const vazio=!demo&&!m.nome&&!Object.values(S.semanas).some(w=>w.posts.length)&&!S.ideias.length;
+  const mk=`${new Date().getFullYear()}-${pad(new Date().getMonth()+1)}`, temMes=S.meses[mk]?.semanas?.some(s=>s.foco);
+  return (vazio?`<section class="welcome"><div><h2>Olá! Por onde começamos?</h2><p class="muted" style="margin-top:6px">Esta aplicação ajuda-te a decidir o que publicar, com estratégia, sem ficares a olhar para a página em branco. ${temIA()?'Usa a IA do Claude com a tua conta: na primeira vez, o Claude pede-te autorização.':''}</p></div>
+   <div class="wopts"><a class="opt" href="#marca"><b>1. Descrever o meu negócio</b><span>5 minutos. É isto que torna as ideias tuas</span></a><a class="opt" href="#mes"><b>2. Planear o mês</b><span>Estratégia e calendário completos</span></a><button type="button" class="opt" data-act="demoOn"><b>Ver um exemplo primeiro</b><span>Uma nutricionista fictícia. Não mexe nos teus dados</span></button></div></section>`:'')
+  +`<div class="head"><div><h1>${ola}${m.nome?', '+esc(m.nome.split(' ')[0]):''}. Vamos planear?</h1><p>${week(wk).foco?'Foco da semana: '+esc(week(wk).foco):'Ainda não escolheste o foco desta semana.'}</p></div><a class="btn ${n?'pri':''}" href="#plano">Abrir o plano da semana</a></div>
+  ${temMes||vazio?'':`<div class="hero15"><div><h2>Ainda não tens estratégia para ${MES_L[new Date().getMonth()]}</h2><p class="muted" style="margin-top:4px">Define o objetivo do mês e cria o calendário completo, semana a semana, como uma estratega faria.</p></div><a class="btn pri" href="#mes">Planear o mês</a></div>`}
   ${n?'':`<div class="hero15"><div><h2>Esta semana ainda está em branco</h2><p class="muted" style="margin-top:4px">Em cerca de 15 minutos tens as publicações escolhidas, com gancho e estrutura.</p></div><a class="btn pri" href="#semana">Planear a semana em 15 min</a></div>`}
   ${weekStrip(wk)}
   <div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between"><h3>${pub} de ${n} ${n===1?'publicação':'publicações'} publicadas</h3><span class="muted small">${weekLabel(wk)}</span></div>
@@ -288,15 +331,15 @@ function vInicio(){
    <div class="legend">${ESTADOS.map((e,i)=>`<span><span class="dot" style="background:${EST_COR[i]}"></span> ${e} · ${counts[i]}</span>`).join('')}</div></div>
   <div class="grid2" style="margin-top:20px">
    <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2>Próximos passos</h2><span class="pill">${done}/${steps.length}</span></div><ul class="steps">${steps.map(s=>`<li class="${s[0]?'ok':''}"><a href="#${s[2]}"><span class="tick"></span><span>${s[1]}</span></a></li>`).join('')}</ul></div>
-   <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:12px"><h2>Ideias guardadas</h2><a class="btn sm ghost" href="#biblioteca">Ver todas</a></div>
-    ${S.ideias.length?`<div class="lib">${S.ideias.slice(0,4).map(i=>`<div class="res"><p>${esc(i.texto)}</p>${i.fav?`<span class="ico on">${SVG(I_STAR)}</span>`:''}</div>`).join('')}</div>`:`<div class="empty">Ainda não guardaste ideias. <a href="#estudio">Abre o estúdio</a> para começar.</div>`}
+   <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:12px"><h2>Ideias por usar</h2><a class="btn sm ghost" href="#biblioteca">Banco de ideias</a></div>
+    ${S.ideias.length?`<div class="lib">${S.ideias.filter(i=>i.estado==='Nova').slice(0,4).map(i=>`<div class="res"><p>${esc(i.texto)}</p>${i.fav?`<span class="ico on">${SVG(I_STAR)}</span>`:''}</div>`).join('')}</div>`:`<div class="empty">Ainda não guardaste ideias. <a href="#estudio">Abre o estúdio</a> para começar.</div>`}
     <a class="btn" href="#estudio" style="margin-top:14px">Não sei o que publicar: dá-me ideias</a></div>
   </div>`;
 }
 function weekStrip(k,editable){
   const a=parseKey(k), today=keyOf(new Date()), posts=allPosts(k);
   return `<div class="week">${DIAS.map((d,i)=>{const dt=addDays(a,i);const ps=posts.filter(p=>p.dia===i);
-    return `<div class="day ${keyOf(dt)===today?'today':''}"><h4>${d} <b>${dt.getDate()}</b></h4>${ps.map(p=>`<button class="chip ${p.estado==='Publicado'?'done':''}" style="--c:${pil(p.pilar)?.cor||'var(--sand)'}" data-edit="${p.id}"><i>${esc(p.formato)} · ${esc(p.estado)}</i>${esc(p.tema||p.gancho||'Sem tema')}</button>`).join('')}${editable?`<button class="add noprint" data-newday="${i}" aria-label="Adicionar publicação em ${DIAS_L[i]}">+ Adicionar</button>`:''}</div>`}).join('')}</div>`;
+    return `<div class="day ${keyOf(dt)===today?'today':''}" data-day="${i}" data-k="${k}"><h4>${d} <b>${dt.getDate()}</b></h4>${ps.map(p=>`<div class="chip ${p.estado==='Publicado'?'done':''}" role="button" tabindex="0" draggable="true" data-drag="${p.id}" style="--c:${pil(p.pilar)?.cor||'var(--sand)'}" data-edit="${p.id}" data-k="${k}"><i>${esc(p.formato)} · ${esc(p.estado)}</i>${esc(p.tema||p.gancho||'Sem tema')}</div>`).join('')}${editable?`<button class="add noprint" data-newday="${i}" data-k="${k}" aria-label="Adicionar publicação em ${DIAS_L[i]}">+ Adicionar</button>`:''}</div>`}).join('')}</div>`;
 }
 
 /* ---------- A minha marca: passos com sugestões ---------- */
@@ -368,7 +411,7 @@ function guiaVoz(a){
 function vozHtml(){
   const m=M(), a=analisarVoz(m.legendas);
   return `<div class="fld full"><label for="m-legendas">Textos que já escreveste<small>Cola 3 a 5 legendas tuas, separadas por uma linha só com ---. Ficam só neste navegador.</small></label><textarea id="m-legendas" name="legendas" rows="7" placeholder="Cola aqui as tuas legendas">${esc(m.legendas)}</textarea>
-   <div class="row"><button type="button" class="btn pri" data-act="analisar">Analisar a minha forma de escrever</button><span class="muted small">${a?`${a.n} ${a.n===1?'texto':'textos'} colados`:'Ainda sem textos'}</span></div></div>
+   <div class="row"><button type="button" class="btn pri" data-act="analisar">Analisar a minha forma de escrever</button>${iaBtn('vozIA','Criar o guia com IA')}<span class="muted small">${a?`${a.n} ${a.n===1?'texto':'textos'} colados`:'Ainda sem textos'}</span></div></div>
   ${a?`<div class="full vstats">${[[a.tu>a.voce?'Tu':a.voce>a.tu?'Você':'Neutro','tratamento'],[a.palavrasFrase,'palavras por frase'],[a.palavrasTexto,'palavras por legenda'],[num(a.emojis),'emojis por texto'],[num(a.perguntas),'perguntas por texto']].map(([v,l])=>`<div class="stat"><b>${esc(v)}</b><span>${l}</span></div>`).join('')}</div>`:''}
   <div class="fld full"><label for="m-tom">Como queres soar<small>Toca nas palavras que te descrevem</small></label><input id="m-tom" name="tom" value="${esc(m.tom)}">${chipsHtml('tom',TONS,'add')}</div>
   <div class="fld full"><label for="m-voz">O teu guia de voz<small>Vai em todos os prompts de IA. Podes editar à vontade</small></label><textarea id="m-voz" name="voz" rows="8" placeholder="Analisa os teus textos para criar o guia automaticamente, ou escreve-o aqui.">${esc(m.voz)}</textarea></div>`;
@@ -434,7 +477,7 @@ function vSemana(){
    <div class="prios">${PRIOS.map(([k,t,d])=>`<button type="button" class="opt" data-prio="${k}" aria-pressed="${w.prio===k}"><b>${t}</b><span>${d}</span></button>`).join('')}</div>
    <label for="wFoco">Foco da semana, numa frase<small>Opcional. Aparece no teu plano</small><input id="wFoco" value="${esc(w.foco)}" placeholder="${esc(pr[1])}"></label>
    <div class="fld"><span style="font-weight:500;font-size:14px">Quantas publicações consegues fazer esta semana?</span><div class="seg" role="group" aria-label="Número de publicações">${[2,3,4,5].map(n=>`<button type="button" data-wn="${n}" aria-pressed="${w.n===n}">${n}</button>`).join('')}</div></div>
-   <div class="navbtns"><span></span><button type="button" class="btn pri" data-act="wGerar">Gerar ideias para a semana</button></div></div>`;
+   <div class="navbtns"><span class="muted small">${temIA()?'Com IA, as ideias partem da tua marca, do banco de ideias e dos teus guardados.':''}</span><div class="row">${temIA()?`<button type="button" class="btn" data-act="wGerar">Ideias rápidas (modelos)</button><button type="button" class="btn pri" data-act="wGerarIA">${SVG(I_SPARK)} Gerar com IA</button>`:`<button type="button" class="btn pri" data-act="wGerar">Gerar ideias para a semana</button>`}</div></div></div>`;
   if(s===1)body=`<p class="muted" style="margin-bottom:14px">Muda o que quiseres. "Outra ideia" troca só essa publicação.</p><div class="wlist">${w.props.map((p,i)=>`<div class="card wcard" style="--c:${pil(p.pilar)?.cor||'var(--sand)'}"><div class="row" style="justify-content:space-between"><strong>${DIAS_L[p.dia]} · ${p.objetivo}</strong><button type="button" class="btn sm" data-wnova="${i}">Outra ideia</button></div>
      <label for="wt${i}">Tema<input id="wt${i}" data-wf="tema" data-i="${i}" value="${esc(p.tema)}"></label>
      <div class="wgrid"><label for="wd${i}">Dia<select id="wd${i}" data-wf="dia" data-i="${i}">${DIAS_L.map((d,j)=>`<option value="${j}" ${j===p.dia?'selected':''}>${d}</option>`).join('')}</select></label><label for="wfm${i}">Formato<select id="wfm${i}" data-wf="formato" data-i="${i}">${FORMATOS.map(f=>`<option ${f===p.formato?'selected':''}>${f}</option>`).join('')}</select></label><label for="wp${i}">Pilar<select id="wp${i}" data-wf="pilar" data-i="${i}"><option value="">Sem pilar</option>${S.pilares.map(x=>`<option value="${x.id}" ${x.id===p.pilar?'selected':''}>${esc(x.nome)}</option>`).join('')}</select></label></div></div>`).join('')}</div>
@@ -443,13 +486,13 @@ function vSemana(){
      <div class="opts">${p.opcoes.map(g=>`<button type="button" class="opt" data-wg="${i}" data-v="${esc(g)}" aria-pressed="${p.gancho===g}">${esc(g)}</button>`).join('')}</div>
      <label for="wg${i}">Ou escreve o teu<input id="wg${i}" data-wf="gancho" data-i="${i}" value="${esc(p.gancho)}"></label></div>`).join('')}</div>
    <div class="navbtns"><button type="button" class="btn" data-wstep="1">Anterior</button><button type="button" class="btn pri" data-wstep="3">Seguinte: desenvolver</button></div>`;
-  if(s===3)body=`<p class="muted" style="margin-bottom:14px">Já preparei a estrutura de cada publicação. Ajusta os tópicos à tua experiência e confirma a chamada à ação.</p><div class="wlist">${w.props.map((p,i)=>`<div class="card wcard" style="--c:${pil(p.pilar)?.cor||'var(--sand)'}"><strong>${DIAS_L[p.dia]} · ${esc(p.formato)}</strong><p class="hook" style="font-weight:500">${esc(p.gancho||p.tema)}</p>
+  if(s===3)body=`<div class="row" style="justify-content:space-between;margin-bottom:14px"><p class="muted">Já preparei a estrutura de cada publicação. Ajusta os tópicos à tua experiência e confirma a chamada à ação.</p>${iaBtn('wDesIA','Desenvolver tudo com IA','sm')}</div><div class="wlist">${w.props.map((p,i)=>`<div class="card wcard" style="--c:${pil(p.pilar)?.cor||'var(--sand)'}"><strong>${DIAS_L[p.dia]} · ${esc(p.formato)}</strong><p class="hook" style="font-weight:500">${esc(p.gancho||p.tema)}</p>
      <label for="wdv${i}">Desenvolvimento<textarea id="wdv${i}" data-wf="desenv" data-i="${i}" rows="7">${esc(p.desenv)}</textarea></label>
      <label for="wc${i}">Chamada à ação<input id="wc${i}" data-wf="cta" data-i="${i}" value="${esc(p.cta)}"></label></div>`).join('')}</div>
    <div class="navbtns"><button type="button" class="btn" data-wstep="2">Anterior</button><button type="button" class="btn pri" data-wstep="4">Seguinte: rever e guardar</button></div>`;
   if(s===4)body=`<div class="card stack"><div><h2>${w.saved?'A tua semana está planeada':'Está quase'}</h2><p class="muted" style="margin-top:6px">${w.saved?'As publicações já estão no plano semanal, prontas a produzir.':'Revê o resumo e guarda no plano. Depois, copia o prompt para a IA escrever as legendas no teu tom de voz.'}</p></div>
-   <div class="posts">${w.props.map(p=>`<div class="post" style="--c:${pil(p.pilar)?.cor||'var(--sand)'};cursor:default"><strong>${DIAS[p.dia]} · ${esc(p.formato)}</strong><div class="hook">${esc(p.gancho||p.tema)}</div><div class="muted small">${esc(p.tema)}</div><div class="row small"><span class="pill">${esc(p.objetivo)}</span><span class="pill">${esc(p.cta)}</span></div></div>`).join('')}</div>
-   <div class="navbtns"><button type="button" class="btn" data-wstep="3">Anterior</button><div class="row">${w.saved?`<a class="btn" href="#plano">Ver o plano</a>`:`<button type="button" class="btn" data-act="wGuardar">Guardar no plano</button>`}<button type="button" class="btn pri" data-act="wPrompt">${SVG(I_COPY)} Copiar prompt das legendas</button></div></div>
+   <div class="posts">${w.props.map(p=>`<div class="post" style="--c:${pil(p.pilar)?.cor||'var(--sand)'};cursor:default"><strong>${DIAS[p.dia]} · ${esc(p.formato)}</strong><div class="hook">${esc(p.gancho||p.tema)}</div><div class="muted small">${esc(p.tema)}</div><div class="row small"><span class="pill">${esc(p.objetivo)}</span><span class="pill">${esc(p.cta)}</span></div>${p.legenda?`<details><summary>Legenda</summary><p class="small" style="white-space:pre-line;margin-top:6px">${esc(p.legenda)}</p></details>`:''}</div>`).join('')}</div>
+   <div class="navbtns"><button type="button" class="btn" data-wstep="3">Anterior</button><div class="row">${w.saved?`<a class="btn" href="#plano">Ver o plano</a>`:`<button type="button" class="btn" data-act="wGuardar">Guardar no plano</button>`}${temIA()?`<button type="button" class="btn pri" data-act="wLegIA">${SVG(I_SPARK)} ${w.props.some(p=>p.legenda)?'Reescrever':'Escrever'} as legendas com IA</button>`:`<button type="button" class="btn pri" data-act="wPrompt">${SVG(I_COPY)} Copiar prompt das legendas</button>`}</div></div>
    ${w.saved?`<button type="button" class="btn ghost" data-act="wNova" style="justify-self:start">Planear outra semana</button>`:''}</div>`;
   return head+body;
 }
@@ -483,7 +526,7 @@ function vPlano(){
    <div class="row noprint"><div class="seg" role="group" aria-label="Vista"><button aria-pressed="${planMode==='semana'}" data-mode="semana">Semana</button><button aria-pressed="${planMode==='producao'}" data-mode="producao">Produção</button></div><button class="btn" data-act="print">Imprimir / PDF</button><button class="btn pri" data-newday="${posts.length?Math.min(6,posts[posts.length-1].dia+1):0}">${SVG(I_PLUS)} Publicação</button></div></div>
   <label class="card" for="foco" style="margin-bottom:16px">Foco da semana<small>O que queres que esta semana faça pelo teu negócio?</small><input id="foco" value="${esc(w.foco)}" placeholder="Ex.: preparar a abertura de vagas de janeiro"></label>
   ${!posts.length?`<div class="empty noprint" style="margin-bottom:16px"><p style="margin-bottom:12px">Esta semana ainda está em branco.</p><div class="row" style="justify-content:center"><a class="btn pri" href="#semana">Planear em 15 min</a><button class="btn" data-act="starter">Começar com 4 espaços vazios</button>${prev?`<button class="btn" data-act="copyPrev">Copiar estrutura da semana anterior</button>`:''}</div></div>`:''}
-  ${planMode==='semana'?weekStrip(wk,true)+(posts.length?`<h2 style="margin:28px 0 12px">Detalhe das publicações</h2><div class="posts">${posts.map(postCard).join('')}</div>`:''):kanban(posts)}`;
+  ${planMode==='semana'?weekStrip(wk,true)+(posts.length?'<p class="muted small noprint" style="margin-top:8px">No computador, arrasta as publicações para mudar de dia.</p>':'')+(posts.length?`<h2 style="margin:28px 0 12px">Detalhe das publicações</h2><div class="posts">${posts.map(postCard).join('')}</div>`:''):kanban(posts)}`;
 }
 function postCard(p){const pl=pil(p.pilar);
   return `<button class="post" style="--c:${pl?.cor||'var(--sand)'}" data-edit="${p.id}"><div class="row" style="justify-content:space-between"><strong>${DIAS[p.dia]} · ${esc(p.formato)}</strong><span class="pill">${esc(p.estado)}</span></div><div class="hook">${esc(p.gancho||'Sem gancho ainda')}</div><div class="muted small">${esc(p.tema)}</div><div class="row small"><span class="pill"><span class="dot" style="background:${pl?.cor||'var(--sand)'}"></span>${esc(pl?.nome||'Sem pilar')}</span><span class="pill">${esc(p.objetivo)}</span></div></button>`}
@@ -492,7 +535,7 @@ function kanban(posts){
 }
 function editPost(id,newDay){
   const w=week(wk); let p=w.posts.find(x=>x.id===id), isNew=!p;
-  if(isNew)p={id:uid(),dia:newDay??0,formato:'Reel',pilar:S.pilares[0]?.id||'',objetivo:'Alcance',tema:'',gancho:'',desenv:'',cta:'',estado:'Por desenvolver',check:[]};
+  if(isNew)p={id:uid(),dia:newDay??0,formato:'Reel',pilar:S.pilares[0]?.id||'',objetivo:'Alcance',tema:'',gancho:'',desenv:'',cta:'',legenda:'',stories:'',estado:'Por desenvolver',check:[]};
   const opt=(arr,v)=>arr.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('');
   openDlg(`<header><h2>${isNew?'Nova publicação':'Publicação de '+DIAS_L[p.dia]}</h2><button class="btn sm ghost" data-close>Fechar</button></header>
   <form class="form" id="fPost">
@@ -502,8 +545,11 @@ function editPost(id,newDay){
    <label for="e-objetivo">Objetivo<select id="e-objetivo" name="objetivo">${opt(OBJETIVOS,p.objetivo)}</select></label>
    <label class="full" for="e-tema">Tema<input id="e-tema" name="tema" value="${esc(p.tema)}" placeholder="Sobre o que é, em poucas palavras"></label>
    <label class="full" for="e-gancho">Gancho<small>A primeira frase, a que faz parar o scroll</small><input id="e-gancho" name="gancho" value="${esc(p.gancho)}"></label>
+   ${temIA()?`<div class="full row"><button type="button" class="btn sm" data-act="pGanchos">${SVG(I_SPARK)} Sugerir ganchos</button><button type="button" class="btn sm" data-act="pDesenv">${SVG(I_SPARK)} Desenvolver</button><button type="button" class="btn sm" data-act="pLegenda">${SVG(I_SPARK)} Escrever legenda</button></div><div class="full opts" id="pOpts"></div>`:''}
    <label class="full" for="e-desenv">Desenvolvimento<small>Tópicos do Reel ou texto dos slides</small><textarea id="e-desenv" name="desenv" rows="4">${esc(p.desenv)}</textarea></label>
    <label class="full" for="e-cta">Chamada à ação<input id="e-cta" name="cta" value="${esc(p.cta)}" placeholder="Ex.: guarda para a próxima ida ao supermercado"></label>
+   <label class="full" for="e-legenda">Legenda<textarea id="e-legenda" name="legenda" rows="6">${esc(p.legenda||'')}</textarea></label>
+   <label class="full" for="e-stories">Stories de apoio<small>Opcional</small><textarea id="e-stories" name="stories" rows="2">${esc(p.stories||'')}</textarea></label>
    <label class="full" for="e-estado">Estado<select id="e-estado" name="estado">${opt(ESTADOS,p.estado)}</select></label>
    <fieldset class="full" style="border:0;padding:0;margin:0"><legend style="font-weight:500;font-size:14px;margin-bottom:6px">Produção</legend><div class="checks" id="eChecks">${checksHtml(p)}</div></fieldset>
    <div class="full row" style="justify-content:space-between"><div class="row">${isNew?'':`<button type="button" class="btn ghost" data-delpost="${p.id}">${SVG(I_BIN)} Eliminar</button><button type="button" class="btn ghost" data-dup="${p.id}">Duplicar</button>`}</div><button class="btn pri" type="submit">${isNew?'Adicionar ao plano':'Guardar'}</button></div>
@@ -511,7 +557,7 @@ function editPost(id,newDay){
   const f=$('#fPost');
   f.formato.onchange=()=>{p.formato=f.formato.value;p.check=p.check.filter(c=>CHECK[p.formato].includes(c));$('#eChecks').innerHTML=checksHtml(p)};
   f.onsubmit=e=>{e.preventDefault();const fd=new FormData(f);
-    Object.assign(p,{dia:+fd.get('dia'),formato:fd.get('formato'),pilar:fd.get('pilar'),objetivo:fd.get('objetivo'),tema:fd.get('tema').trim(),gancho:fd.get('gancho').trim(),desenv:fd.get('desenv'),cta:fd.get('cta').trim(),estado:fd.get('estado'),check:fd.getAll('chk')});
+    Object.assign(p,{dia:+fd.get('dia'),formato:fd.get('formato'),pilar:fd.get('pilar'),objetivo:fd.get('objetivo'),tema:fd.get('tema').trim(),gancho:fd.get('gancho').trim(),desenv:fd.get('desenv'),cta:fd.get('cta').trim(),legenda:fd.get('legenda'),stories:fd.get('stories'),estado:fd.get('estado'),check:fd.getAll('chk')});
     if(isNew)w.posts.push(p);save();dlg.close();render();toast(isNew?'Publicação adicionada':'Alterações guardadas')};
 }
 const checksHtml=p=>CHECK[p.formato].map((c,i)=>`<label for="ck${i}"><input type="checkbox" id="ck${i}" name="chk" value="${esc(c)}" ${p.check.includes(c)?'checked':''}>${esc(c)}</label>`).join('');
@@ -547,7 +593,7 @@ function vEstudio(){
   <div class="card"><h2>${T.t}</h2><form id="fTool" style="display:grid;gap:12px;margin-top:14px">${T.f.map(([k,l,ph])=>`<label for="t-${k}">${l}<input id="t-${k}" name="${k}" placeholder="${esc(ph)}" value="${k==='produto'?esc((M().oferta||'').split(',')[0].trim()):''}"></label>`).join('')}<div class="row"><button class="btn pri">Gerar ideias</button></div></form>
   <div class="out" id="out">${outHtml()}</div></div></div>`;
 }
-const outHtml=()=>lastOut.map((o,i)=>`<div class="res"><p>${esc(o.texto)}</p><div class="row"><button class="ico" data-keep="${i}" aria-label="Guardar na biblioteca" title="Guardar na biblioteca">${SVG(I_SAVE)}</button><button class="ico" data-toplan="${i}" aria-label="Adicionar ao plano" title="Adicionar ao plano">${SVG(I_PLUS)}</button><button class="ico" data-copyout="${i}" aria-label="Copiar" title="Copiar">${SVG(I_COPY)}</button></div></div>`).join('');
+const outHtml=()=>lastOut.map((o,i)=>`<div class="res"><p>${esc(o.texto)}</p><div class="row"><button class="ico" data-keep="${i}" aria-label="Guardar no banco de ideias" title="Guardar no banco de ideias">${SVG(I_SAVE)}</button><button class="ico" data-toplan="${i}" aria-label="Adicionar ao plano" title="Adicionar ao plano">${SVG(I_PLUS)}</button><button class="ico" data-copyout="${i}" aria-label="Copiar" title="Copiar">${SVG(I_COPY)}</button></div></div>`).join('');
 
 /* ---------- assistente de IA: prompts com contexto ---------- */
 function contexto(){const m=M();const L=[['Negócio',m.nome],['Área',m.area],['Oferta',m.oferta],['Cliente ideal',m.cliente],['Dificuldades das clientes',m.dores],['Diferenciação',m.diferenca],['O que defendo',m.crencas],['Provas e resultados reais',m.provas],['Tom',m.tom],['Objetivos',m.objetivos],['Pilares',S.pilares.map(p=>p.nome).join(', ')]].filter(x=>x[1]);
@@ -566,26 +612,460 @@ const PROMPTS=[
 function fillPrompt(t){const m=M();return t.replace('{foco}',week(wk).foco||'(escreve o foco da semana)').replaceAll('{tema}',iaTema||'(escreve o tema)').replace('{oferta}',(m.oferta||'o meu serviço').split(',')[0].trim())+'\n\n'+contexto()}
 function vIA(){
   const list=PROMPTS.slice().sort((a,b)=>S.favPrompts.includes(b[0])-S.favPrompts.includes(a[0]));
-  return `<div class="head"><div><h1>Assistente de IA</h1><p>Prompts prontos a copiar para o ChatGPT ou o Claude. O contexto da tua marca já vai incluído, por isso as respostas saem adaptadas ao teu negócio.</p></div><button class="btn" data-act="copyCtx">${SVG(I_COPY)} Copiar só o contexto</button></div>
+  return `<div class="head"><div><h1>Assistente de IA</h1><p>${temIA()?'Pede aqui mesmo, com a IA do Claude, ou copia o prompt para outra ferramenta.':'Prompts prontos a copiar para o ChatGPT ou o Claude.'} O contexto da tua marca já vai incluído, por isso as respostas saem adaptadas ao teu negócio.</p></div><button class="btn" data-act="copyCtx">${SVG(I_COPY)} Copiar só o contexto</button></div>
   <label class="card" for="iaTema" style="margin-bottom:16px">Tema<small>Substitui "{tema}" em todos os prompts</small><input id="iaTema" value="${esc(iaTema)}" placeholder="Ex.: lanches para levar para o trabalho"></label>
-  <div class="prompts">${list.map(([id,t,p])=>`<div class="card prompt"><div class="row" style="justify-content:space-between"><h3>${t}</h3><div class="row" style="gap:4px"><button class="ico ${S.favPrompts.includes(id)?'on':''}" data-favp="${id}" aria-label="Favorito" aria-pressed="${S.favPrompts.includes(id)}">${SVG(I_STAR)}</button><button class="btn sm pri" data-copyp="${id}">${SVG(I_COPY)} Copiar</button></div></div><pre data-pre="${id}">${esc(fillPrompt(p))}</pre></div>`).join('')}</div>`;
+  <div class="prompts">${list.map(([id,t,p])=>`<div class="card prompt"><div class="row" style="justify-content:space-between"><h3>${t}</h3><div class="row" style="gap:4px"><button class="ico ${S.favPrompts.includes(id)?'on':''}" data-favp="${id}" aria-label="Favorito" aria-pressed="${S.favPrompts.includes(id)}">${SVG(I_STAR)}</button>${temIA()&&id!=='tom'?`<button class="btn sm pri" data-runp="${id}">${SVG(I_SPARK)} Pedir aqui</button><button class="btn sm" data-copyp="${id}">${SVG(I_COPY)} Copiar</button>`:`<button class="btn sm pri" data-copyp="${id}">${SVG(I_COPY)} Copiar</button>`}</div></div><pre data-pre="${id}">${esc(fillPrompt(p))}</pre><div class="aiout" id="ao-${id}" hidden></div><button class="btn sm" id="aoc-${id}" data-copyao="${id}" hidden style="justify-self:start">${SVG(I_COPY)} Copiar resposta</button></div>`).join('')}</div>`;
 }
 
+/* ================= v0.4 ================= */
+/* ---------- utilitários ---------- */
+function arr(x){return Array.isArray(x)?x:[]}
+function str(x){return typeof x==='string'?x.trim():x==null?'':String(x).trim()}
+const okObj=x=>OBJETIVOS.find(o=>o.toLowerCase()===str(x).toLowerCase())||'Alcance';
+const okFmt=x=>FORMATOS.find(o=>o.toLowerCase()===str(x).toLowerCase())||(/carr/i.test(str(x))?'Carrossel':'Reel');
+const clampDia=(x,def)=>{const n=parseInt(x,10);return n>=0&&n<=6?n:def};
+const pilarId=n=>{n=str(n).toLowerCase();if(!n)return '';const p=S.pilares.find(p=>p.nome.toLowerCase()===n)||S.pilares.find(p=>p.nome.toLowerCase().includes(n)||n.includes(p.nome.toLowerCase()));return p?.id||''};
+const PLUR={Reel:'Reels',Carrossel:'carrosséis',Post:'posts',Stories:'stories'};
+const I_PEN='<path d="M4 20h4L19 9l-4-4L4 16z"/>';
+const I_SPARK=ICONS.ia;
+const MES_L=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+function normI(i){return {id:uid(),texto:'',angulo:'',formato:'',objetivo:'',pilar:'',ganchos:[],prioridade:'Média',estado:'Nova',origem:'',saveId:'',fav:false,data:Date.now(),...i,ganchos:arr(i.ganchos)}}
+function norm(o){const b=blank();o={...b,...o};o.marca={...b.marca,...o.marca};o.ideias=arr(o.ideias).map(normI);o.guardados=arr(o.guardados);o.meses=o.meses&&typeof o.meses==='object'?o.meses:{};o.pilares=arr(o.pilares);o.semanas=o.semanas&&typeof o.semanas==='object'?o.semanas:{};delete o.sample;return o}
+
+/* ---------- modo exemplo, separado dos dados reais ---------- */
+function setDemo(on){
+  demo=on;wiz={step:0,prio:'atrair',foco:'',n:4,props:[],saved:false};mStep=0;mesStep=0;gOpen=false;wk=thisWeek();
+  if(on){S=norm(sample());S.marca.voz=guiaVoz(analisarVoz(S.marca.legendas))}else S=real;
+  savedLabel();render();scrollTo(0,0);
+  toast(on?'Estás a ver o exemplo. Nada do que mudares fica guardado.':'De volta aos teus dados');
+}
+function savedLabel(){const el=$('#saved');if(el)el.textContent=demo?'Exemplo: nada é guardado':!canStore?'Não foi possível guardar: exporta uma cópia':DBDOC?'Guardado na tua conta Claude':'Guardado neste navegador'}
+
+/* ---------- sincronização com a conta Claude (db privada da pessoa) ---------- */
+let DBDOC=null,dbBusy=false,dbAgain=false,dbT;
+function dbPush(){if(!DBDOC||demo)return;clearTimeout(dbT);dbT=setTimeout(dbWrite,1500)}
+async function dbWrite(){if(!DBDOC)return;if(dbBusy){dbAgain=true;return}dbBusy=true;try{await DBDOC.set({estado:JSON.stringify(real),t:real._t||Date.now()})}catch(e){}dbBusy=false;if(dbAgain){dbAgain=false;dbWrite()}}
+async function dbInit(){
+  try{const c=window.claude;if(!c?.use)return;
+    const [db,us]=await Promise.all([c.use('db'),c.use('user')]);if(!db||!us)return;
+    const id=await us.id();if(!id)return;
+    const doc=db.collection('data/users/'+id).doc('estado');
+    let timer;const snap=await Promise.race([doc.get(),new Promise((_,r)=>{timer=setTimeout(()=>r('timeout'),10000)})]);clearTimeout(timer);
+    const v=snap&&typeof snap.data==='function'?snap.data():snap;
+    let remote=null;try{remote=v?.estado?JSON.parse(v.estado):null}catch(e){}
+    DBDOC=doc;
+    if(remote&&remote.marca&&(remote._t||0)>(real._t||0)){real=norm(remote);try{localStorage.setItem(KEY,JSON.stringify(real))}catch(e){}if(!demo){S=real;render()}toast('Dados sincronizados com a tua conta')}
+    else if((real._t||0)>(remote?._t||0))dbPush();
+    savedLabel();
+  }catch(e){}
+}
+
+/* ---------- IA dentro do Claude ---------- */
+let AI=null,aiOff=false,aiImg=0,aiKnown=false,busyCtl=null,stopAll=false;
+const temIA=()=>!!AI&&!aiOff;
+const PRE=`És uma estratega de conteúdo para Instagram com muita experiência a trabalhar com pequenos negócios em Portugal.
+Regras:
+- Escreve sempre em português de Portugal (tu, telemóvel, equipa, registo, ecrã), nunca em português do Brasil.
+- Nunca inventes números, resultados, testemunhos, prémios ou factos sobre o negócio. Usa só o que está no contexto; se precisares de um exemplo, apresenta-o como hipotético.
+- Nada de frases feitas, clichés de marketing ou promessas exageradas. Sê concreta e específica para esta área de negócio.
+- Segue o guia de voz, se existir.`;
+async function aiInit(){
+  try{const c=window.claude;if(!c?.use){aiKnown=true;aiBadge();return}
+    const s=await c.use('sample');aiKnown=true;
+    if(s){AI=s;try{const l=await s.limits();aiImg=l?.images?.maxCount||0}catch(e){}}
+    aiBadge();
+    if(AI&&!main.contains(document.activeElement))render();
+  }catch(e){aiKnown=true;aiBadge()}
+}
+function aiBadge(){const el=$('#aiState');if(!el)return;el.innerHTML=!aiKnown?'':temIA()?'<span class="dot" style="background:var(--sage)"></span> IA do Claude disponível':'<span class="dot" style="background:var(--sand)"></span> Sem IA: modelos e prompts'}
+function busyOn(msg){const b=$('#busy');$('#busyMsg').textContent=msg;b.classList.add('on');try{b.hidePopover?.();b.showPopover?.()}catch(e){}}
+function busyOff(){const b=$('#busy');b.classList.remove('on');try{b.hidePopover?.()}catch(e){}}
+async function ia(prompt,o={}){
+  if(!temIA())throw {code:'no_ai'};
+  if(busyCtl){toast('Espera que a resposta anterior termine');throw {code:'busy'}}
+  const ctl=new AbortController();busyCtl=ctl;busyOn(o.label||'A IA está a pensar…');
+  const opts={signal:ctl.signal,cache:false};
+  if(o.images?.length)opts.images=o.images;if(o.tier)opts.modelTier=o.tier;if(o.onText)opts.onText=o.onText;
+  const input=PRE+'\n\n'+(o.semContexto?'':contexto()+'\n\n')+prompt;
+  try{return o.json?await AI.json(input,opts):(await AI(input,opts)).text}
+  catch(e){iaErro(e);throw e}
+  finally{busyCtl=null;busyOff()}
+}
+function iaErro(e){
+  const c=e?.code;
+  if(c==='cancelled'){toast('Pedido parado');return}
+  if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(c)){aiOff=true;aiBadge();render();toast('A IA não está disponível aqui. Continuas com os modelos e os prompts para copiar.');return}
+  if(c==='rate_limited'){toast(e.reason==='usage_limit'?'Chegaste ao limite de utilização do Claude. Tenta mais tarde.':'Muitos pedidos seguidos. Espera um pouco e tenta outra vez.');return}
+  if(c==='session_expired'){toast('A sessão do Claude expirou. Volta a entrar e tenta outra vez.');return}
+  if(c==='invalid_json'){toast('A resposta veio num formato inesperado. Tenta outra vez.');return}
+  if(c==='image_rejected'||c==='images_unavailable'){toast('Não consegui ler essas imagens. Experimenta outras ou escreve o texto.');return}
+  if(c==='refused'){toast('O Claude não respondeu a este pedido. Muda um pouco o texto e tenta outra vez.');return}
+  toast('Não foi possível obter resposta. Tenta outra vez.');
+}
+const iaBtn=(act,label,cls='')=>temIA()?`<button type="button" class="btn ${cls}" data-act="${act}">${SVG(I_SPARK)} ${label}</button>`:'';
+function recursosTxt(){
+  const id=S.ideias.filter(i=>i.estado==='Nova'&&(i.prioridade==='Alta'||i.fav)).slice(0,10);
+  const gs=S.guardados.filter(g=>g.analise).slice(0,5);
+  return (id.length?'Ideias que já tenho no banco (usa as que encaixarem e indica o id em "ideia_id"):\n'+id.map(i=>`- [${i.id}] ${i.texto}${i.angulo?': '+i.angulo:''}${i.formato?' ('+i.formato+')':''}`).join('\n'):'')
+   +(gs.length?'\n\nPublicações de outras contas que guardei, e porque funcionam (inspira-te nos mecanismos, sem copiar):\n'+gs.map(g=>`- ${g.autor||'conta'} (${g.tipo}): ${g.analise.replace(/\n/g,' | ')}`).join('\n'):'');
+}
+function jaFeito(){const ks=[1,2,3].map(n=>keyOf(addDays(parseKey(wk),-7*n)));const t=ks.flatMap(k=>allPosts(k).map(p=>p.tema)).filter(Boolean);return t.length?'Temas das últimas semanas (não repitas): '+t.join('; '):''}
+const pilaresTxt=()=>S.pilares.length?`Os meus pilares: ${S.pilares.map(p=>p.nome).join(', ')}.`:'';
+
+/* ---------- publicações guardadas ---------- */
+let gFiltro='todos',gOpen=false,gForm={url:'',autor:'',tipo:'Reel',legenda:'',texto:'',notas:''};
+const G_EST=['Novo','Analisado','Usado'];
+const G_LBL={Novo:'Por analisar',Analisado:'Analisada',Usado:'Usada'};
+function vGuardados(){
+  const L=S.guardados.filter(g=>gFiltro==='todos'||g.estado===gFiltro);
+  return `<div class="head"><div><h1>Publicações guardadas</h1><p>Guardaste uma publicação no Instagram porque te fez parar. Traz o texto para aqui e transforma-a em ideias para o teu negócio. Não é para copiar: percebes porque funcionou e aplicas o mecanismo aos teus temas.</p></div>${gOpen?'':`<button class="btn pri" data-act="gNovo">${SVG(I_PLUS)} Trazer publicação</button>`}</div>
+  ${gOpen?gFormHtml():''}
+  <div class="row" style="margin-bottom:14px"><div class="seg" role="group" aria-label="Filtrar">${[['todos','Todas'],['Novo','Por analisar'],['Analisado','Analisadas'],['Usado','Usadas']].map(([k,l])=>`<button aria-pressed="${gFiltro===k}" data-gfil="${k}">${l} · ${k==='todos'?S.guardados.length:S.guardados.filter(g=>g.estado===k).length}</button>`).join('')}</div></div>
+  <div class="glist">${L.map(gCard).join('')||`<div class="empty">${S.guardados.length?'Nada neste filtro.':'Ainda não trouxeste nenhuma publicação. Abre os teus guardados no Instagram, escolhe uma que te tenha feito parar e carrega em "Trazer publicação".'}</div>`}</div>`;
+}
+function gFormHtml(){const f=gForm;
+  return `<form class="card stack" id="fSave" style="margin-bottom:20px">
+  <div><h2>Trazer uma publicação</h2><ol class="small muted howto"><li>No Instagram, abre o teu perfil, depois Guardados, e escolhe a publicação.</li><li>Copia o link (no avião de papel ou nos três pontos) e a legenda.</li><li>${aiImg&&temIA()?'Num Reel, escreve o que é dito. Num carrossel, tira prints aos slides e carrega-os aqui: a IA lê o texto por ti.':'Num Reel, escreve o que é dito. Num carrossel, escreve o texto dos slides.'}</li></ol></div>
+  <div class="form">
+   <label for="g-url">Link<input id="g-url" name="url" value="${esc(f.url)}" placeholder="https://www.instagram.com/p/…" inputmode="url"></label>
+   <label for="g-autor">Conta<input id="g-autor" name="autor" value="${esc(f.autor)}" placeholder="@conta"></label>
+   <label for="g-tipo">Formato<select id="g-tipo" name="tipo">${['Reel','Carrossel','Post'].map(t=>`<option ${t===f.tipo?'selected':''}>${t}</option>`).join('')}</select></label>
+   <label for="g-notas">Porque guardaste<input id="g-notas" name="notas" value="${esc(f.notas)}" placeholder="Ex.: o gancho prendeu-me logo"></label>
+   ${aiImg&&temIA()?`<div class="full fld"><label for="g-prints">Prints (opcional)<small>Até ${aiImg} imagens. A IA lê o texto e preenche os campos abaixo.</small><input type="file" id="g-prints" accept="image/*" multiple></label><div><button type="button" class="btn sm" data-act="gLer">${SVG(I_SPARK)} Ler texto dos prints</button></div></div>`:''}
+   <label class="full" for="g-legenda">Legenda<textarea id="g-legenda" name="legenda" rows="4">${esc(f.legenda)}</textarea></label>
+   <label class="full" for="g-texto">O que é dito ou escrito<small>Transcrição do Reel ou texto dos slides</small><textarea id="g-texto" name="texto" rows="4">${esc(f.texto)}</textarea></label>
+  </div>
+  <div class="row" style="justify-content:space-between"><button type="button" class="btn ghost" data-act="gFechar">Cancelar</button><div class="row"><button class="btn" name="go" value="0">Guardar</button><button class="btn pri" name="go" value="1">Guardar e criar ideias</button></div></div>
+  </form>`}
+function gCard(g){
+  const ids=S.ideias.filter(i=>i.saveId===g.id);
+  const cor=g.estado==='Novo'?'var(--blue-s)':g.estado==='Analisado'?'var(--sage-s)':'var(--beige)';
+  return `<article class="card gcard"><div class="row" style="justify-content:space-between"><div class="row"><strong>${esc(g.autor||'Conta não indicada')}</strong><span class="pill">${esc(g.tipo)}</span><span class="pill" style="background:${cor}">${G_LBL[g.estado]||esc(g.estado)}</span></div><div class="row" style="gap:4px">${/^https:\/\//.test(g.url||'')?`<a class="btn sm ghost" href="${esc(g.url)}" target="_blank" rel="noopener">Abrir</a>`:''}<button class="ico" data-gdel="${g.id}" aria-label="Eliminar publicação guardada">${SVG(I_BIN)}</button></div></div>
+   <p class="clamp">${esc(g.legenda||g.texto||g.notas||'Sem texto')}</p>
+   ${g.analise?`<details><summary>Porque funciona</summary><p class="small" style="white-space:pre-line;margin-top:8px">${esc(g.analise)}</p></details>`:''}
+   ${ids.length?`<p class="small muted">Ideias criadas a partir daqui: ${ids.map(i=>esc(i.texto)).join(' · ')}</p>`:''}
+   <div class="row"><button class="btn sm ${g.estado==='Novo'?'pri':''}" data-gidea="${g.id}">${temIA()?SVG(I_SPARK)+' ':''}${ids.length?'Criar mais ideias':'Criar ideias'}</button>${ids.length?`<a class="btn sm" href="#biblioteca">Ver no banco</a>`:''}<label class="sr" for="gs-${g.id}">Estado</label><select id="gs-${g.id}" data-gest="${g.id}" class="mini-sel">${G_EST.map(e=>`<option value="${e}" ${e===g.estado?'selected':''}>${G_LBL[e]}</option>`).join('')}</select></div></article>`;
+}
+function promptSave(g){return `Guardei esta publicação de outra conta de Instagram porque me chamou a atenção.
+Conta: ${g.autor||'não indicada'} · Formato: ${g.tipo}
+${g.notas?'Porque a guardei: '+g.notas+'\n':''}Legenda: ${g.legenda||'(sem legenda)'}
+${g.texto?'O que é dito ou escrito: '+g.texto:''}
+
+1. Analisa porque funciona: o gancho, a estrutura, a emoção ou necessidade que ativa e o que leva as pessoas a guardar, comentar ou partilhar.
+2. Cria 3 ideias de conteúdo para o MEU negócio que usem o mesmo mecanismo, aplicado aos meus temas e à minha cliente ideal. Não copies o texto nem o tema literal da publicação.
+${pilaresTxt()}
+Responde só com JSON neste formato:
+{"analise":{"gancho":"...","estrutura":"...","emocao":"...","porque_funciona":"..."},"ideias":[{"nome":"título curto da ideia","angulo":"o que a publicação vai dizer e porquê, em 1 ou 2 frases","formato":"Reel|Carrossel|Post|Stories","objetivo":"Alcance|Autoridade|Identificação|Relação|Conversão","pilar":"nome exato de um dos meus pilares, ou vazio","ganchos":["gancho 1","gancho 2","gancho 3"],"prioridade":"Alta|Média|Baixa"}]}`}
+async function gIdeate(id){
+  const g=S.guardados.find(x=>x.id===id);if(!g)return;
+  if(!temIA()){openDlg(`<header><h2>Criar ideias a partir desta publicação</h2><button class="btn sm ghost" data-close>Fechar</button></header><p class="small muted">A IA não está ligada nesta janela. Copia o prompt, cola-o no Claude ou no ChatGPT e regista no banco de ideias as que gostares.</p><textarea rows="10" readonly aria-label="Prompt">${esc(promptSave(g))}</textarea><div class="row"><button class="btn pri" data-gcopy="${g.id}">${SVG(I_COPY)} Copiar prompt</button><button class="btn" data-gmanual="${g.id}">Escrever a ideia à mão</button></div>`);return}
+  try{
+    const r=await ia(promptSave(g),{json:true,label:'A analisar a publicação e a criar ideias…'});
+    const a=r?.analise||{};
+    const an=[['Gancho',a.gancho],['Estrutura',a.estrutura],['Emoção',a.emocao],['Porque funciona',a.porque_funciona]].filter(x=>str(x[1])).map(x=>`${x[0]}: ${str(x[1])}`).join('\n');
+    const novas=arr(r?.ideias).slice(0,5).map(i=>normI({texto:str(i.nome)||'Ideia sem nome',angulo:str(i.angulo),formato:okFmt(i.formato),objetivo:okObj(i.objetivo),pilar:pilarId(i.pilar),ganchos:arr(i.ganchos).map(str).filter(Boolean).slice(0,5),prioridade:['Alta','Média','Baixa'].includes(i.prioridade)?i.prioridade:'Média',origem:'Guardado '+(g.autor||''),saveId:g.id}));
+    if(!novas.length){toast('A IA não devolveu ideias. Tenta outra vez.');return}
+    if(an)g.analise=an;const est=g.estado;if(g.estado==='Novo')g.estado='Analisado';
+    S.ideias.unshift(...novas);save();render();
+    toast(`${novas.length} ideias novas no banco de ideias`,()=>{S.ideias=S.ideias.filter(i=>!novas.includes(i));g.estado=est});
+  }catch(e){}
+}
+async function gLer(){
+  const f=$('#g-prints')?.files;if(!f?.length){toast('Escolhe primeiro os prints');return}
+  try{
+    const r=await ia(`Estas imagens são prints de uma publicação de Instagram (slides de um carrossel, um Reel ou um post). Transcreve fielmente o texto visível, pela ordem, sem resumir nem corrigir. Responde só com JSON: {"autor":"@conta, se aparecer; senão vazio","tipo":"Reel|Carrossel|Post","legenda":"texto da legenda, se aparecer","texto":"texto dos slides ou do ecrã, um slide por linha"}`,{json:true,semContexto:true,images:[...f].slice(0,aiImg),label:'A ler os prints…'});
+    if(str(r?.autor))gForm.autor=str(r.autor);if(['Reel','Carrossel','Post'].includes(r?.tipo))gForm.tipo=r.tipo;
+    if(str(r?.legenda))gForm.legenda=str(r.legenda);if(str(r?.texto))gForm.texto=str(r.texto);
+    render();toast('Texto dos prints preenchido. Confirma e guarda.');
+  }catch(e){}
+}
+
+/* ---------- banco de ideias ---------- */
+let libPri='todas';
 function vBiblioteca(){
-  const q=libQ.toLowerCase(), list=S.ideias.filter(i=>(!libFav||i.fav)&&i.texto.toLowerCase().includes(q));
-  return `<div class="head"><div><h1>Biblioteca de ideias</h1><p>Tudo o que guardaste, para os dias em que a página está em branco.</p></div></div>
-  <form class="card" id="fIdeia" style="display:grid;gap:10px;margin-bottom:16px"><label for="novaIdeia">Nova ideia<textarea id="novaIdeia" rows="2" placeholder="Escreve-a antes que fuja"></textarea></label><div><button class="btn pri">Guardar ideia</button></div></form>
-  <div class="row" style="margin-bottom:14px"><input id="libQ" type="search" placeholder="Procurar" value="${esc(libQ)}" style="max-width:320px" aria-label="Procurar ideias"><div class="seg"><button aria-pressed="${!libFav}" data-libfav="0">Todas · ${S.ideias.length}</button><button aria-pressed="${libFav}" data-libfav="1">Favoritas · ${S.ideias.filter(i=>i.fav).length}</button></div></div>
-  <div class="lib">${list.map(i=>`<div class="res"><div><p>${esc(i.texto)}</p><span class="muted small">${new Date(i.data).toLocaleDateString('pt-PT')}</span></div><div class="row"><button class="ico ${i.fav?'on':''}" data-favi="${i.id}" aria-label="Favorita" aria-pressed="${!!i.fav}">${SVG(I_STAR)}</button><button class="ico" data-ideaplan="${i.id}" aria-label="Adicionar ao plano">${SVG(I_PLUS)}</button><button class="ico" data-deli="${i.id}" aria-label="Eliminar">${SVG(I_BIN)}</button></div></div>`).join('')||`<div class="empty">${S.ideias.length?'Nenhuma ideia corresponde à procura.':'A biblioteca está vazia. Guarda ideias a partir do estúdio ou escreve-as aqui.'}</div>`}</div>`;
+  const q=libQ.toLowerCase();
+  const F={todas:()=>true,nova:i=>i.estado==='Nova',alta:i=>i.prioridade==='Alta',fav:i=>i.fav,guard:i=>!!i.saveId};
+  const list=S.ideias.filter(i=>F[libPri](i)&&(i.texto+' '+i.angulo+' '+i.ganchos.join(' ')).toLowerCase().includes(q));
+  return `<div class="head"><div><h1>Banco de ideias</h1><p>Todas as ideias num só sítio: as que escreves, as do estúdio e as que nascem das publicações que guardaste. O plano do mês e a semana em 15 minutos vão buscar primeiro as de prioridade alta.</p></div><a class="btn" href="#guardados">Criar a partir dos guardados</a></div>
+  <form class="card" id="fIdeia" style="display:grid;gap:10px;margin-bottom:16px"><label for="novaIdeia">Nova ideia<textarea id="novaIdeia" rows="2" placeholder="Escreve-a antes que fuja"></textarea></label><div class="row"><label class="inl" for="novaPri">Prioridade<select id="novaPri"><option>Alta</option><option selected>Média</option><option>Baixa</option></select></label><button class="btn pri">Guardar ideia</button></div></form>
+  <div class="row" style="margin-bottom:14px"><input id="libQ" type="search" placeholder="Procurar" value="${esc(libQ)}" style="max-width:280px" aria-label="Procurar ideias"><div class="seg" role="group" aria-label="Filtrar">${[['todas','Todas'],['nova','Por usar'],['alta','Prioridade alta'],['fav','Favoritas'],['guard','Dos guardados']].map(([k,l])=>`<button aria-pressed="${libPri===k}" data-lpri="${k}">${l} · ${S.ideias.filter(F[k]).length}</button>`).join('')}</div></div>
+  <div class="ilist">${list.map(ideaCard).join('')||`<div class="empty">${S.ideias.length?'Nenhuma ideia corresponde.':'O banco está vazio. Escreve uma ideia acima, usa o estúdio ou cria ideias a partir das publicações que guardaste.'}</div>`}</div>`;
+}
+function ideaCard(i){const pl=pil(i.pilar);
+  return `<article class="card idea" style="--c:${pl?.cor||'var(--line)'}"><div class="ihead"><div><h3>${esc(i.texto)}</h3>${i.angulo?`<p class="muted small" style="margin-top:4px">${esc(i.angulo)}</p>`:''}</div><div class="row" style="gap:2px;flex:none"><button class="ico ${i.fav?'on':''}" data-favi="${i.id}" aria-label="Favorita" aria-pressed="${!!i.fav}">${SVG(I_STAR)}</button><button class="ico" data-iedit="${i.id}" aria-label="Editar ideia">${SVG(I_PEN)}</button><button class="ico" data-deli="${i.id}" aria-label="Eliminar ideia">${SVG(I_BIN)}</button></div></div>
+  ${i.ganchos.length?`<ul class="ganchos">${i.ganchos.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>`:''}
+  <div class="row small" style="gap:6px">${[i.formato,i.objetivo,pl?.nome,'Prioridade '+i.prioridade.toLowerCase(),i.estado==='Nova'?'':i.estado,i.origem].filter(Boolean).map(x=>`<span class="pill">${esc(x)}</span>`).join('')}</div>
+  <div class="row"><button class="btn sm" data-ideaplan="${i.id}">${SVG(I_PLUS)} Pôr no plano da semana</button></div></article>`}
+function ideaEdit(id){const i=S.ideias.find(x=>x.id===id);if(!i)return;
+  const opt=(a,v)=>a.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('');
+  openDlg(`<header><h2>Ideia</h2><button class="btn sm ghost" data-close>Fechar</button></header><form class="form" id="fIdea" data-id="${i.id}">
+  <label class="full" for="i-texto">Ideia<input id="i-texto" name="texto" value="${esc(i.texto)}"></label>
+  <label class="full" for="i-angulo">Ângulo<small>O que a publicação vai dizer e porque é tua</small><textarea id="i-angulo" name="angulo" rows="3">${esc(i.angulo)}</textarea></label>
+  <label for="i-formato">Formato<select id="i-formato" name="formato"><option value="">Por definir</option>${opt(FORMATOS,i.formato)}</select></label>
+  <label for="i-objetivo">Objetivo<select id="i-objetivo" name="objetivo"><option value="">Por definir</option>${opt(OBJETIVOS,i.objetivo)}</select></label>
+  <label for="i-pilar">Pilar<select id="i-pilar" name="pilar"><option value="">Sem pilar</option>${S.pilares.map(x=>`<option value="${x.id}" ${x.id===i.pilar?'selected':''}>${esc(x.nome)}</option>`).join('')}</select></label>
+  <label for="i-prioridade">Prioridade<select id="i-prioridade" name="prioridade">${opt(['Alta','Média','Baixa'],i.prioridade)}</select></label>
+  <label for="i-estado">Estado<select id="i-estado" name="estado">${opt(['Nova','Planeada','Usada'],i.estado)}</select></label>
+  <label for="i-origem">Origem<input id="i-origem" name="origem" value="${esc(i.origem)}"></label>
+  <label class="full" for="i-ganchos">Ganchos<small>Um por linha</small><textarea id="i-ganchos" name="ganchos" rows="3">${esc(i.ganchos.join('\n'))}</textarea></label>
+  <div class="full row" style="justify-content:flex-end"><button class="btn pri">Guardar</button></div></form>`)}
+function ideiaParaPlano(i){if(!i)return;const w=week(wk);const used=new Set(w.posts.map(p=>p.dia));const d=[0,1,2,3,4,5,6].find(x=>!used.has(x))??0;
+  w.posts.push({id:uid(),dia:d,formato:i.formato||'Reel',pilar:i.pilar,objetivo:i.objetivo||'Alcance',tema:i.texto,gancho:i.ganchos[0]||'',desenv:i.angulo,cta:'',legenda:'',stories:'',estado:'Por desenvolver',check:[],ideia:i.id});
+  const est=i.estado;i.estado='Planeada';save();render();toast(`Adicionada a ${DIAS_L[d]} (${weekLabel(wk)})`,()=>{w.posts=w.posts.filter(p=>p.ideia!==i.id||p.dia!==d);i.estado=est})}
+
+/* ---------- plano do mês ---------- */
+let mesK=(()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}`})(),mesStep=null;
+const DATAS=[['Ano novo, novos hábitos','Dia de Reis (6 jan)','Regresso à rotina depois das festas'],['Dia dos Namorados (14 fev)','Carnaval'],['Dia da Mulher (8 mar)','Dia do Pai (19 mar)','Início da primavera'],['Páscoa','Dia da Liberdade (25 abr)'],['Dia do Trabalhador (1 mai)','Dia da Mãe (1.º domingo de maio)'],['Dia da Criança (1 jun)','Santos Populares','Início do verão'],['Férias de verão','Saldos de verão'],['Férias','Preparar setembro'],['Regresso às aulas','Regresso ao trabalho depois das férias','Início do outono'],['Dia Mundial da Alimentação (16 out)','Halloween (31 out)'],['Dia de Todos os Santos (1 nov)','São Martinho (11 nov)','Black Friday'],['Natal','Prendas de Natal','Balanço do ano','Passagem de ano']];
+const ARCOS={atrair:['Mostrar que percebes o dia a dia de quem te segue','Ensinar o essencial com conteúdo fácil de partilhar','Desfazer mitos da tua área','Mostrar quem está por trás do negócio','Reunir o melhor do mês e convidar a seguir'],
+ autoridade:['Explicar o teu método passo a passo','Responder às dúvidas mais frequentes','Mostrar processo e bastidores','Tomar posição sobre um tema da tua área','Resumir o que ensinaste no mês'],
+ ligacao:['Contar a tua história e porque fazes isto','Bastidores de uma semana real','Ouvir quem te segue: perguntas e respostas','Partilhar os teus valores e o que defendes','Agradecer e preparar o mês seguinte'],
+ vender:['Mostrar o problema e criar identificação','Ensinar e ganhar confiança','Mostrar como trabalhas e para quem é','Abrir as vendas de {v}','Responder a objeções e fechar as vendas']};
+const MPASSOS=['Diagnóstico','Estratégia','Calendário','Revisão'];
+const mesObj=k=>S.meses[k]||(S.meses[k]={prio:'atrair',vender:'',datas:'',ppw:3,stories:true,notas:'',tema:'',semanas:[],revisao:''});
+const mesNome=k=>{const [y,m]=k.split('-').map(Number);return `${MES_L[m-1]} de ${y}`};
+function mesWeeks(k){const [y,m]=k.split('-').map(Number);const first=new Date(y,m-1,1),last=new Date(y,m,0);let d=mondayOf(first);if(addDays(d,3)<first)d=addDays(d,7);const out=[];while(addDays(d,3)<=last){out.push(keyOf(d));d=addDays(d,7)}return out}
+function vMes(){
+  const M_=mesObj(mesK),ws=mesWeeks(mesK),m=+mesK.split('-')[1];
+  M_.semanas=ws.map((k,i)=>({k,foco:'',narrativa:'',...(M_.semanas[i]||{}),k}));
+  if(mesStep==null)mesStep=ws.some(k=>allPosts(k).length)?2:M_.semanas.some(s=>s.foco)?1:0;
+  const temEstr=M_.semanas.some(s=>s.foco);
+  const head=`<div class="head"><div><h1>Plano de ${mesNome(mesK)}</h1><p>Como uma estratega faria: primeiro o diagnóstico, depois a estratégia do mês, depois o calendário semana a semana e, no fim, uma revisão.</p></div><div class="weeknav"><button class="btn sm" data-mnav="-1" aria-label="Mês anterior">‹</button><strong>${MES_L[m-1]}</strong><button class="btn sm" data-mnav="1" aria-label="Mês seguinte">›</button></div></div>
+  <nav class="stepper" aria-label="Passos">${MPASSOS.map((t,i)=>`<button type="button" class="stp ${i<mesStep?'ok':''}" data-mesp="${i}" ${i===mesStep?'aria-current="step"':''} ${i>0&&!temEstr?'disabled':''}><b>${i<mesStep?'':i+1}</b>${t}</button>`).join('')}</nav>`;
+  let body='';
+  if(mesStep===0){const altas=S.ideias.filter(i=>i.estado==='Nova'&&(i.prioridade==='Alta'||i.fav)).length,an=S.guardados.filter(g=>g.analise).length;
+   body=`<div class="card stack" id="fMes">
+   <div class="fld"><h2>O que queres que este mês faça pelo teu negócio?</h2><div class="prios">${PRIOS.map(([k,t,d])=>`<button type="button" class="opt" data-mprio="${k}" aria-pressed="${M_.prio===k}"><b>${t}</b><span>${d}</span></button>`).join('')}</div></div>
+   <label for="mf-vender">O que queres vender ou destacar<small>${M_.prio==='vender'?'A estratégia constrói o caminho até à venda':'Opcional'}</small><input id="mf-vender" data-mf="vender" value="${esc(M_.vender)}" placeholder="${esc(lista(M().oferta)[0]||'Ex.: workshop de março')}"></label>
+   <div class="fld"><label for="mf-datas">Datas e acontecimentos<small>Lançamentos, eventos, épocas do ano. Toca nas sugestões de ${MES_L[m-1]}</small></label><textarea id="mf-datas" data-mf="datas" rows="2" placeholder="Ex.: abertura de vagas a 20; workshop a 28">${esc(M_.datas)}</textarea><div class="chips">${DATAS[m-1].map(d=>`<button type="button" class="ch" data-mdata="${esc(d)}">+ ${esc(d)}</button>`).join('')}</div></div>
+   <div class="fld"><span class="lbl">Publicações por semana</span><div class="seg" role="group" aria-label="Publicações por semana">${[2,3,4,5].map(n=>`<button type="button" data-mppw="${n}" aria-pressed="${M_.ppw===n}">${n}</button>`).join('')}</div></div>
+   <label class="inl"><input type="checkbox" data-mf="stories" ${M_.stories?'checked':''}> Incluir ideias de stories para os dias de publicação</label>
+   <label for="mf-notas">Notas para a estratégia<small>O que correu bem no mês passado, o que queres evitar, o que as clientes têm perguntado</small><textarea id="mf-notas" data-mf="notas" rows="3">${esc(M_.notas)}</textarea></label>
+   <p class="small muted">${altas||an?`Vou usar ${altas} ${altas===1?'ideia':'ideias'} de prioridade alta do banco e ${an} ${an===1?'publicação guardada analisada':'publicações guardadas analisadas'}.`:'Dica: marca ideias como prioridade alta no <a href="#biblioteca">banco de ideias</a> para entrarem no plano.'}</p>
+   <div class="navbtns"><span class="muted small">${temIA()?'A IA cria a estratégia com base na tua marca.':'Sem IA, a estratégia parte de um modelo que podes editar.'}</span><button type="button" class="btn pri" data-act="mEstr">${temIA()?SVG(I_SPARK)+' ':''}${temEstr?'Refazer a estratégia':'Criar a estratégia do mês'}</button></div></div>`}
+  if(mesStep===1)body=`<div class="stack"><label class="card" for="mf-tema">Tema ou fio condutor do mês<small>A ideia que liga as semanas</small><input id="mf-tema" data-mf="tema" value="${esc(M_.tema)}"></label>
+   ${M_.semanas.map((s,i)=>`<div class="card stack" style="gap:10px"><div class="row" style="justify-content:space-between"><h3>Semana ${i+1}</h3><span class="muted small">${weekLabel(s.k)}</span></div><label for="mw-f${i}">Foco<input id="mw-f${i}" data-mw="foco" data-i="${i}" value="${esc(s.foco)}"></label><label for="mw-n${i}">Narrativa<small>O que quem te segue deve pensar ou sentir no fim da semana</small><textarea id="mw-n${i}" data-mw="narrativa" data-i="${i}" rows="2">${esc(s.narrativa)}</textarea></label></div>`).join('')}
+   <div class="navbtns"><button type="button" class="btn" data-mesp="0">Anterior</button><div class="row"><button type="button" class="btn" data-act="mEstr">Refazer</button><button type="button" class="btn pri" data-mesp="2">Seguinte: calendário</button></div></div></div>`;
+  if(mesStep===2){const tot=ws.reduce((t,k)=>t+allPosts(k).length,0);
+   body=`<div class="card hero15" style="margin-bottom:16px"><div><h2>${tot?`${tot} publicações planeadas`:'Calendário ainda vazio'}</h2><p class="muted small" style="margin-top:4px">${temIA()?'A IA escreve tema, gancho, guião ou slides, chamada à ação e legenda de cada publicação.':'Sem IA, cada semana recebe propostas a partir de modelos, prontas a ajustar.'} As publicações que criaste à mão ficam; as geradas antes e ainda por desenvolver são substituídas.</p></div><button type="button" class="btn pri" data-act="mGerarTodas">${temIA()?SVG(I_SPARK)+' ':''}Gerar todas as semanas</button></div>
+   <div class="stack">${ws.map((k,i)=>{const s=M_.semanas[i],n=allPosts(k).length;return `<section class="card stack" style="gap:12px"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><h3>Semana ${i+1} · ${weekLabel(k)}</h3><p class="muted small" style="margin-top:4px">${esc(s.foco||'Sem foco definido')}</p></div><div class="row"><button type="button" class="btn sm" data-mopen="${k}">Abrir no plano semanal</button><button type="button" class="btn sm ${n?'':'pri'}" data-mgen="${i}">${n?'Gerar de novo':'Gerar esta semana'}</button></div></div>${weekStrip(k,false)}</section>`}).join('')}</div>
+   <p class="muted small" style="margin-top:10px">No computador, arrasta as publicações para mudar de dia ou de semana. Toca numa publicação para a abrir.</p>
+   <div class="navbtns"><button type="button" class="btn" data-mesp="1">Anterior</button><button type="button" class="btn pri" data-mesp="3">Seguinte: revisão</button></div>`}
+  if(mesStep===3)body=mesRevisao(M_,ws);
+  return head+body;
+}
+function promptEstr(){const M_=mesObj(mesK),ws=mesWeeks(mesK),pr=PRIOS.find(p=>p[0]===M_.prio);
+  return `Vou planear o conteúdo de Instagram de ${mesNome(mesK)}.
+Objetivo principal do mês: ${pr[1]} (${lc(pr[2])}).
+${M_.vender?'O que quero vender ou destacar: '+M_.vender+'\n':''}${M_.datas?'Datas e acontecimentos: '+M_.datas+'\n':''}${M_.notas?'Notas: '+M_.notas+'\n':''}Publicações por semana: ${M_.ppw}.
+Semanas: ${ws.map((k,i)=>`semana ${i+1} (${weekLabel(k)})`).join('; ')}.
+${pilaresTxt()}
+${recursosTxt()}
+
+Define a estratégia do mês como uma estratega faria: um tema ou fio condutor para o mês e, para cada semana, um foco e a narrativa (o que a audiência deve pensar ou sentir no fim dessa semana e como isso prepara a seguinte). Se houver venda, constrói o caminho até ela (atrair, educar, criar desejo, responder a objeções, vender) e coloca a venda perto das datas indicadas. Tem em conta a época do ano.
+Responde só com JSON: {"tema":"...","semanas":[{"foco":"...","narrativa":"..."}]} com exatamente ${ws.length} semanas.`}
+async function mEstr(){
+  const M_=mesObj(mesK),ws=mesWeeks(mesK);let r=null;
+  if(temIA()){try{r=await ia(promptEstr(),{json:true,label:'A definir a estratégia do mês…'})}catch(e){return}}
+  const old=JSON.stringify([M_.tema,M_.semanas]);
+  if(r&&arr(r.semanas).length){M_.tema=str(r.tema);const ss=arr(r.semanas);M_.semanas=ws.map((k,i)=>({k,foco:str(ss[i]?.foco),narrativa:str(ss[i]?.narrativa)}))}
+  else{const arc=ARCOS[M_.prio]||ARCOS.atrair,v=M_.vender||lista(M().oferta)[0]||'a tua oferta';
+    M_.semanas=ws.map((k,i)=>({k,foco:cap(arc[Math.round(i*(arc.length-1)/Math.max(1,ws.length-1))].replace('{v}',lc(v))),narrativa:''}));
+    if(r)toast('A IA não devolveu semanas: usei o modelo base')}
+  mesStep=1;save();render();scrollTo(0,0);
+  const [t,s]=JSON.parse(old);toast('Estratégia do mês pronta. Ajusta o que quiseres.',()=>{M_.tema=t;M_.semanas=s});
+}
+function promptSemanaMes(i){const M_=mesObj(mesK),ws=mesWeeks(mesK),k=ws[i],s=M_.semanas[i]||{},dias=DIAS_N[M_.ppw],pr=PRIOS.find(p=>p[0]===M_.prio);
+  const outras=ws.map((kk,j)=>j!==i&&allPosts(kk).length?`semana ${j+1}: ${allPosts(kk).map(p=>p.tema).join('; ')}`:'').filter(Boolean);
+  return `Estou a planear o Instagram de ${mesNome(mesK)}. Objetivo do mês: ${pr[1]}. Tema do mês: ${M_.tema||'não definido'}.
+${M_.vender?'O que quero vender ou destacar: '+M_.vender+'\n':''}${M_.datas?'Datas: '+M_.datas+'\n':''}
+Agora cria o calendário da semana ${i+1} (${weekLabel(k)}).
+Foco da semana: ${s.foco||'-'}
+Narrativa: ${s.narrativa||'-'}
+${outras.length?'Já planeado noutras semanas (não repitas temas):\n'+outras.join('\n')+'\n':''}${pilaresTxt()}
+${recursosTxt()}
+
+Cria ${dias.length} publicações, nos dias ${dias.map(d=>`${d} (${DIAS_L[d]})`).join(', ')}; o dia 0 é segunda e o 6 é domingo. Alterna formatos (sobretudo Reels e carrosséis), equilibra os pilares e escolhe o objetivo de cada publicação (Alcance, Autoridade, Identificação, Relação ou Conversão) de acordo com o foco da semana.
+Para cada publicação:
+- tema: sobre o que é, em poucas palavras
+- gancho: a primeira frase, pronta a usar
+- desenvolvimento: guião do Reel por tempos, ou texto de cada slide do carrossel, com conteúdo concreto e não só títulos
+- cta: chamada à ação
+- legenda: legenda completa no meu tom, em parágrafos curtos, com 3 a 5 hashtags específicas no fim
+${M_.stories?'- stories: 3 a 5 stories de apoio nesse dia (sondagens, perguntas, bastidores), uma frase cada\n':''}Responde só com JSON: {"posts":[{"dia":0,"formato":"Reel|Carrossel|Post","pilar":"nome exato de um pilar","objetivo":"...","tema":"...","gancho":"...","desenvolvimento":"...","cta":"...","legenda":"..."${M_.stories?',"stories":"..."':''},"ideia_id":"id da ideia do banco, se usaste uma; senão vazio"}]}`}
+function semanaModelo(i){const M_=mesObj(mesK),seq=PRIOS.find(p=>p[0]===M_.prio)[3];const keep=wiz.props;wiz.props=[];
+  const ps=DIAS_N[M_.ppw].map((d,j)=>{const p=novaProp(seq[(j+i)%seq.length],j+i,d);p.gancho=p.opcoes[0]||'';wiz.props.push(p);return p});wiz.props=keep;
+  return ps.map(p=>({id:uid(),dia:p.dia,formato:p.formato,pilar:p.pilar,objetivo:p.objetivo,tema:p.tema,gancho:p.gancho,desenv:estrutura(p),cta:p.cta,legenda:'',stories:'',estado:'Por desenvolver',check:[],gen:true}))}
+async function mGerar(i,multi){
+  const M_=mesObj(mesK),k=mesWeeks(mesK)[i];if(!k)return false;const dias=DIAS_N[M_.ppw];let posts;
+  if(temIA()){try{const r=await ia(promptSemanaMes(i),{json:true,label:multi||`A planear a semana ${i+1}…`});
+      posts=arr(r?.posts).slice(0,7).map((p,j)=>({id:uid(),dia:clampDia(p.dia,dias[j]??0),formato:okFmt(p.formato),pilar:pilarId(p.pilar),objetivo:okObj(p.objetivo),tema:str(p.tema),gancho:str(p.gancho),desenv:str(p.desenvolvimento),cta:str(p.cta),legenda:str(p.legenda),stories:str(p.stories),estado:'Por desenvolver',check:[],gen:true,ideia:str(p.ideia_id)}));
+      if(!posts.length){toast(`A IA não devolveu publicações para a semana ${i+1}. Tenta outra vez.`);return false}
+    }catch(e){return false}}
+  else posts=semanaModelo(i);
+  const w=week(k);w.posts=w.posts.filter(p=>!(p.gen&&p.estado==='Por desenvolver'));w.posts.push(...posts);
+  const s=M_.semanas[i];if(s?.foco&&!w.foco)w.foco=s.foco;
+  posts.forEach(p=>{const id=S.ideias.find(x=>x.id===p.ideia);if(id)id.estado='Planeada'});
+  save();render();if(!multi)toast(`Semana ${i+1} planeada: ${posts.length} publicações`);return true;
+}
+async function mGerarTodas(){stopAll=false;const ws=mesWeeks(mesK);let n=0;
+  for(let i=0;i<ws.length;i++){if(stopAll)break;const ok=await mGerar(i,`A planear a semana ${i+1} de ${ws.length}…`);if(!ok)break;n++}
+  if(n===ws.length)toast('Calendário do mês pronto. Revê semana a semana.');else if(n)toast(`${n} de ${ws.length} semanas planeadas`)}
+function mesRevisao(M_,ws){
+  const posts=ws.flatMap(k=>allPosts(k)),n=posts.length;
+  if(!n)return `<div class="empty"><p style="margin-bottom:12px">Ainda não há publicações neste mês.</p><button class="btn pri" data-mesp="2">Ir para o calendário</button></div>`;
+  const conta=(f,v)=>posts.filter(p=>f(p)===v).length;
+  const fmts=FORMATOS.map(f=>[f,conta(p=>p.formato,f)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+  const objs=OBJETIVOS.map(o=>[o,conta(p=>p.objetivo,o)]);
+  const pils=S.pilares.map(pl=>[pl,conta(p=>p.pilar,pl.id)]);
+  const av=[];
+  if(M_.prio==='vender'&&!posts.some(p=>p.objetivo==='Conversão'))av.push('Queres vender este mês, mas não há nenhuma publicação de conversão.');
+  const conv=objs.find(o=>o[0]==='Conversão')[1];if(M_.prio!=='vender'&&n>=4&&conv/n>.4)av.push('Mais de 40% das publicações são de venda. Equilibra com conteúdo de valor.');
+  if(fmts[0]&&n>=4&&fmts[0][1]/n>.7)av.push(`${Math.round(fmts[0][1]/n*100)}% das publicações são ${PLUR[fmts[0][0]]}. Variar o formato ajuda a chegar a mais pessoas.`);
+  pils.filter(x=>!x[1]).forEach(x=>av.push(`O pilar "${x[0].nome}" não aparece este mês.`));
+  ws.forEach((k,i)=>{if(!allPosts(k).length)av.push(`A semana ${i+1} (${weekLabel(k)}) está vazia.`)});
+  const semG=posts.filter(p=>!p.gancho).length;if(semG)av.push(`${semG} ${semG===1?'publicação ainda não tem':'publicações ainda não têm'} gancho.`);
+  const comL=posts.filter(p=>p.legenda).length,pub=posts.filter(p=>p.estado==='Publicado').length;
+  const bar=(list,cor)=>`<div class="prog" style="height:14px">${list.map((x,j)=>x[1]?`<span style="width:${x[1]/n*100}%;background:${cor(x,j)}"></span>`:'').join('')}</div><div class="legend">${list.map((x,j)=>`<span><span class="dot" style="background:${cor(x,j)}"></span> ${esc(x[0].nome||x[0])} · ${x[1]}</span>`).join('')}</div>`;
+  const OC=['var(--blue)','var(--sand)','var(--rose)','var(--sage)','#9d8fbf'];
+  return `<div class="stats" style="margin-bottom:16px">${[[n,'publicações'],[`${ws.filter(k=>allPosts(k).length).length}/${ws.length}`,'semanas planeadas'],[comL,'com legenda'],[pub,'publicadas']].map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('')}</div>
+  <div class="grid2"><div class="card stack" style="gap:14px"><h2>Equilíbrio</h2><div><h3 class="small" style="margin-bottom:8px">Objetivos</h3>${bar(objs,(x,j)=>OC[j])}</div>${pils.length?`<div><h3 class="small" style="margin-bottom:8px">Pilares</h3>${bar(pils,x=>x[0].cor)}</div>`:''}<div><h3 class="small" style="margin-bottom:8px">Formatos</h3>${bar(fmts,(x,j)=>OC[j])}</div></div>
+  <div class="card stack" style="gap:12px"><h2>A rever</h2>${av.length?`<ul class="warn">${av.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:'<p class="muted">Está tudo equilibrado. Bom trabalho.</p>'}
+   ${temIA()?`<div class="stack" style="gap:8px"><button type="button" class="btn" data-act="mRev" style="justify-self:start">${SVG(I_SPARK)} Pedir revisão de estratega</button><div class="aiout" id="mRevOut" ${M_.revisao?'':'hidden'}>${esc(M_.revisao)}</div></div>`:''}</div></div>
+  <div class="navbtns"><button type="button" class="btn" data-mesp="2">Anterior</button><div class="row"><button type="button" class="btn" data-act="mCopiar">${SVG(I_COPY)} Copiar o plano</button><button type="button" class="btn pri" data-act="mCsv">Descarregar calendário (Excel)</button></div></div>`;
+}
+async function mRev(){const M_=mesObj(mesK),ws=mesWeeks(mesK),out=$('#mRevOut');
+  const lst=ws.map((k,i)=>`Semana ${i+1} (${weekLabel(k)}), foco: ${M_.semanas[i]?.foco||'-'}\n`+allPosts(k).map(p=>`- ${DIAS_L[p.dia]}: ${p.formato}, ${p.objetivo}, pilar ${pil(p.pilar)?.nome||'-'}: ${p.tema} | gancho: ${p.gancho||'-'}`).join('\n')).join('\n\n');
+  try{if(out){out.hidden=false;out.textContent='A rever o plano…'}
+    const t=await ia(`Este é o meu plano de Instagram para ${mesNome(mesK)}. Objetivo: ${PRIOS.find(p=>p[0]===M_.prio)[1]}. Tema: ${M_.tema||'-'}.\n\n${lst}\n\nRevê-o como uma estratega sénior: o que está bem, o que falta, riscos (temas repetidos, venda a mais ou a menos, pilares esquecidos, ganchos fracos) e 3 a 5 alterações concretas, indicando a semana e o dia. Sê direta, em tópicos curtos, no máximo 250 palavras, sem formatação markdown.`,{label:'A rever o plano…',onText:({text})=>{const o=$('#mRevOut');if(o)o.textContent=text}});
+    M_.revisao=t.trim();save();const o=$('#mRevOut');if(o)o.textContent=M_.revisao;
+  }catch(e){const o=$('#mRevOut');if(o){o.textContent=e?.text||M_.revisao;o.hidden=!o.textContent}}}
+function mesTexto(){const M_=mesObj(mesK),ws=mesWeeks(mesK);
+  return `PLANO DE ${mesNome(mesK).toUpperCase()}\n${M_.tema?'Tema: '+M_.tema+'\n':''}\n`+ws.map((k,i)=>{const s=M_.semanas[i]||{};return `SEMANA ${i+1} · ${weekLabel(k)}\nFoco: ${s.foco||'-'}\n`+allPosts(k).map(p=>`\n${cap(DIAS_L[p.dia])} · ${p.formato} · ${p.objetivo}${pil(p.pilar)?' · '+pil(p.pilar).nome:''}\nTema: ${p.tema}\nGancho: ${p.gancho}\n${p.desenv?'Desenvolvimento:\n'+p.desenv+'\n':''}${p.cta?'Chamada à ação: '+p.cta+'\n':''}${p.legenda?'Legenda:\n'+p.legenda+'\n':''}${p.stories?'Stories: '+p.stories+'\n':''}`).join('')}).join('\n\n')}
+async function mCsv(){const ws=mesWeeks(mesK);const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const rows=[['Data','Dia','Formato','Pilar','Objetivo','Tema','Gancho','Desenvolvimento','Chamada à ação','Legenda','Stories','Estado']];
+  ws.forEach(k=>allPosts(k).forEach(p=>{const d=addDays(parseKey(k),p.dia);rows.push([`${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`,DIAS_L[p.dia],p.formato,pil(p.pilar)?.nome||'',p.objetivo,p.tema,p.gancho,p.desenv,p.cta,p.legenda||'',p.stories||'',p.estado])}));
+  const csv='﻿'+rows.map(r=>r.map(q).join(';')).join('\r\n');
+  await baixar(`plano-${mesK}.csv`,csv,'text/csv');
+}
+async function baixar(filename,data,type){
+  try{const dl=await window.claude?.use?.('downloads');if(dl){await dl.save({filename,data});return true}}catch(e){if(e?.code==='cancelled'||e?.name==='AbortError')return false}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=filename;document.body.appendChild(a);a.click();a.remove();toast('Se o ficheiro não descarregar, usa "Copiar"');return true}catch(e){toast('Não foi possível descarregar. Usa "Copiar".');return false}
+}
+
+/* ---------- semana em 15 min: IA ---------- */
+async function wGerarIA(){const pr=PRIOS.find(p=>p[0]===wiz.prio),dias=DIAS_N[wiz.n];
+  try{const r=await ia(`Planeia ${wiz.n} publicações de Instagram para a semana de ${weekLabel(wk)}.
+Objetivo da semana: ${pr[1]} (${lc(pr[2])}).${wiz.foco?'\nFoco: '+wiz.foco:''}
+Dias: ${dias.map(d=>`${d} (${DIAS_L[d]})`).join(', ')}; o dia 0 é segunda.
+Sugestão de objetivos, por ordem: ${pr[3].slice(0,wiz.n).join(', ')}.
+${jaFeito()}
+${pilaresTxt()}
+${recursosTxt()}
+
+Para cada publicação dá um tema concreto (nada genérico), 3 opções de gancho diferentes entre si (pergunta, afirmação contrária, número, história, erro comum) e a chamada à ação.
+Responde só com JSON: {"posts":[{"dia":0,"objetivo":"Alcance|Autoridade|Identificação|Relação|Conversão","formato":"Reel|Carrossel|Post|Stories","pilar":"nome exato de um pilar","tema":"...","ganchos":["...","...","..."],"cta":"...","ideia_id":""}]}`,{json:true,label:'A planear a semana…'});
+    const ps=arr(r?.posts).slice(0,wiz.n);if(!ps.length){toast('A IA não devolveu publicações. Tenta outra vez.');return}
+    wiz.props=ps.map((p,i)=>{const o=okObj(p.objetivo);return {dia:clampDia(p.dia,dias[i]??0),objetivo:o,formato:okFmt(p.formato),pilar:pilarId(p.pilar),assunto:str(p.tema),tema:str(p.tema),gancho:'',opcoes:arr(p.ganchos).map(str).filter(Boolean).slice(0,4),desenv:'',cta:str(p.cta)||CTAS[o],ideia:str(p.ideia_id)}});
+    wiz.step=1;wiz.saved=false;render();scrollTo(0,0);
+  }catch(e){}}
+async function wDesIA(){
+  try{const r=await ia(`Desenvolve estas publicações de Instagram. Para um Reel: guião por tempos (0 a 3 s, 3 a 10 s, …) com o que dizer. Para um carrossel: o texto de cada slide, no máximo 25 palavras por slide. Para stories: a sequência. Conteúdo concreto e útil, não títulos vagos.\n\n${wiz.props.map((p,i)=>`${i+1}. ${p.formato} · ${p.objetivo} · Tema: ${p.tema} · Gancho: ${p.gancho||p.tema} · Chamada à ação: ${p.cta}`).join('\n')}\n\nResponde só com JSON: {"desenvolvimento":["texto da publicação 1","texto da publicação 2"]}, pela mesma ordem.`,{json:true,label:'A desenvolver as publicações…'});
+    let n=0;arr(r?.desenvolvimento).forEach((t,i)=>{if(wiz.props[i]&&str(t)){wiz.props[i].desenv=str(t);n++}});render();toast(n?'Desenvolvimento escrito. Ajusta à tua experiência.':'A IA não devolveu texto. Tenta outra vez.');
+  }catch(e){}}
+async function wLegIA(){
+  try{const r=await ia(`Escreve as legendas destas publicações de Instagram. Cada legenda começa com o gancho, desenvolve em parágrafos curtos com base nos tópicos e termina com a chamada à ação; no fim, 3 a 5 hashtags específicas. Segue o meu guia de voz.\n\n${wiz.props.map((p,i)=>`${i+1}. ${p.formato} · ${p.objetivo}\nTema: ${p.tema}\nGancho: ${p.gancho||p.tema}\nTópicos: ${(p.desenv||'').replace(/\n/g,' | ')}\nChamada à ação: ${p.cta}`).join('\n\n')}\n\nResponde só com JSON: {"legendas":["legenda 1","legenda 2"]}, pela mesma ordem.`,{json:true,label:'A escrever as legendas…'});
+    let n=0;arr(r?.legendas).forEach((t,i)=>{if(wiz.props[i]&&str(t)){wiz.props[i].legenda=str(t);n++}});
+    if(wiz.saved){const w=week(wk);wiz.props.forEach(p=>{const q=w.posts.find(x=>x.wid&&x.wid===p.wid);if(q&&p.legenda)q.legenda=p.legenda});save()}
+    render();toast(n?'Legendas escritas':'A IA não devolveu legendas. Tenta outra vez.');
+  }catch(e){}}
+
+/* ---------- editor da publicação: IA ---------- */
+async function postIA(kind){const f=$('#fPost');if(!f)return;const v=Object.fromEntries(new FormData(f));
+  const base=`Publicação de Instagram: ${v.formato}, objetivo ${v.objetivo}, pilar ${pil(v.pilar)?.nome||'-'}.\nTema: ${v.tema||'-'}\nGancho: ${v.gancho||'-'}\nDesenvolvimento: ${v.desenv||'-'}\nChamada à ação: ${v.cta||'-'}`;
+  try{
+    if(kind==='ganchos'){const r=await ia(base+'\n\nEscreve 5 ganchos alternativos para esta publicação: frases curtas, faladas, diferentes entre si (pergunta, afirmação contrária, número, história, erro comum). Responde só com JSON: {"ganchos":["..."]}',{json:true,label:'A escrever ganchos…'});
+      const g=arr(r?.ganchos).map(str).filter(Boolean);const o=$('#pOpts');if(o)o.innerHTML=g.length?`<span class="small muted">Toca para usar:</span>`+g.map(x=>`<button type="button" class="opt" data-pg="${esc(x)}">${esc(x)}</button>`).join(''):'';return}
+    const el=kind==='desenv'?f.desenv:f.legenda;
+    const t=await ia(base+(kind==='desenv'?'\n\nEscreve o desenvolvimento desta publicação. Se for Reel: guião por tempos (0 a 3 s, 3 a 10 s, …) com o que dizer. Se for carrossel: o texto de cada slide, no máximo 25 palavras por slide. Se for stories: a sequência. Responde só com o texto, sem introdução.':'\n\nEscreve a legenda completa desta publicação: começa com o gancho, desenvolve em parágrafos curtos, termina com a chamada à ação e 3 a 5 hashtags específicas. Segue o meu guia de voz. Responde só com a legenda.'),{label:kind==='desenv'?'A desenvolver…':'A escrever a legenda…',onText:({text})=>{el.value=text}});
+    el.value=t.trim();
+  }catch(e){}}
+
+/* ---------- voz e assistente: IA ---------- */
+async function vozIA(){const m=M();if(!m.legendas.trim()){toast('Cola primeiro alguns textos teus');return}
+  try{const t=await ia(`Analisa estes textos que escrevi para o Instagram e cria o meu guia de voz, para que qualquer texto novo soe a mim. Em 8 a 12 tópicos curtos, na primeira pessoa ("Escrevo…", "Uso…", "Nunca…"): tratamento, tamanho das frases, ritmo, como abro e como fecho, expressões e palavras que repito, emojis, pontuação e o que nunca faço. Termina com 2 frases de exemplo no meu estilo. Sem formatação markdown além de hífenes. Responde só com o guia.\n${m.tom?'Tom que quero ter: '+m.tom+'\n':''}\nOs meus textos:\n${m.legendas.slice(0,8000)}`,{semContexto:true,label:'A analisar a tua escrita…',onText:({text})=>{const el=$('#m-voz');if(el)el.value=text}});
+    const old=m.voz;m.voz=t.trim();save();render();toast('Guia de voz atualizado',()=>{m.voz=old});
+  }catch(e){}}
+async function runPrompt(id){const p=PROMPTS.find(x=>x[0]===id);const out=$('#ao-'+id),cb=$('#aoc-'+id);if(!p||!out)return;
+  out.hidden=false;out.textContent='A pensar…';if(cb)cb.hidden=true;
+  try{const t=await ia(fillPrompt(p[2])+'\n\nResponde sem formatação markdown (sem asteriscos nem cardinais).',{semContexto:true,label:'A IA está a escrever…',onText:({text})=>{out.textContent=text}});out.textContent=t;out.dataset.txt=t;if(cb)cb.hidden=false}
+  catch(e){out.textContent=e?.text||'';out.hidden=!out.textContent}}
+
+/* ---------- arrastar publicações entre dias ---------- */
+let dragId=null;
+document.addEventListener('dragstart',e=>{const c=e.target.closest?.('[data-drag]');if(!c)return;dragId=c.dataset.drag;e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',dragId)}catch(x){}c.classList.add('dragging')});
+document.addEventListener('dragend',()=>{dragId=null;document.querySelectorAll('.dragging,.over').forEach(x=>x.classList.remove('dragging','over'))});
+document.addEventListener('dragover',e=>{const d=e.target.closest?.('.day[data-day]');if(!d||!dragId)return;e.preventDefault();e.dataTransfer.dropEffect='move';document.querySelectorAll('.over').forEach(x=>x!==d&&x.classList.remove('over'));d.classList.add('over')});
+document.addEventListener('dragleave',e=>{const d=e.target.closest?.('.day[data-day]');if(d&&!d.contains(e.relatedTarget))d.classList.remove('over')});
+document.addEventListener('drop',e=>{const d=e.target.closest?.('.day[data-day]');if(!d||!dragId)return;e.preventDefault();
+  const k=d.dataset.k,dia=+d.dataset.day;let post=null,from=null,fromDia=0;
+  for(const [kk,w] of Object.entries(S.semanas)){const i=w.posts.findIndex(x=>x.id===dragId);if(i>=0){post=w.posts[i];from=kk;fromDia=post.dia;if(kk!==k){w.posts.splice(i,1);week(k).posts.push(post)}break}}
+  dragId=null;if(!post||(from===k&&fromDia===dia)){render();return}
+  post.dia=dia;save();render();
+  toast(`Movida para ${DIAS_L[dia]}${from!==k?' ('+weekLabel(k)+')':''}`,()=>{if(from!==k){week(k).posts=week(k).posts.filter(x=>x!==post);week(from).posts.push(post)}post.dia=fromDia});
+});
+
+/* ---------- eventos da v0.4 ---------- */
+document.addEventListener('keydown',e=>{const c=e.target.closest?.('.chip[role=button]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();c.click()}});
+function clickV4(b,d){
+  if(d.gfil){gFiltro=d.gfil;render();return true}
+  if(d.gdel){const k=S.guardados.findIndex(x=>x.id===d.gdel),[g]=S.guardados.splice(k,1);save();render();toast('Publicação eliminada',()=>S.guardados.splice(k,0,g));return true}
+  if(d.gidea){gIdeate(d.gidea);return true}
+  if(d.gcopy){copy(promptSave(S.guardados.find(x=>x.id===d.gcopy)));return true}
+  if(d.gmanual){const g=S.guardados.find(x=>x.id===d.gmanual);const i=normI({texto:'Ideia inspirada em '+(g.autor||'publicação guardada'),origem:'Guardado '+(g.autor||''),saveId:g.id});S.ideias.unshift(i);if(g.estado==='Novo')g.estado='Analisado';save();dlg.close();render();ideaEdit(i.id);return true}
+  if(d.iedit){ideaEdit(d.iedit);return true}
+  if(d.ideaplan){ideiaParaPlano(S.ideias.find(x=>x.id===d.ideaplan));return true}
+  if(d.lpri){libPri=d.lpri;render();return true}
+  if(d.mnav){const [y,m]=mesK.split('-').map(Number);const dt=new Date(y,m-1+ +d.mnav,1);mesK=`${dt.getFullYear()}-${pad(dt.getMonth()+1)}`;mesStep=null;render();return true}
+  if(d.mesp!=null){mesStep=+d.mesp;render();scrollTo(0,0);return true}
+  if(d.mprio){mesObj(mesK).prio=d.mprio;save();render();return true}
+  if(d.mppw){mesObj(mesK).ppw=+d.mppw;save();render();return true}
+  if(d.mdata){const M_=mesObj(mesK);if(!lista(M_.datas).some(x=>x.toLowerCase()===d.mdata.toLowerCase()))M_.datas=(M_.datas.trim()?M_.datas.replace(/[\s,;]*$/,'')+'; ':'')+d.mdata;save();render();return true}
+  if(d.mgen!=null){mGerar(+d.mgen);return true}
+  if(d.mopen){wk=d.mopen;location.hash='#plano';return true}
+  if(d.pg){const f=$('#fPost');if(f){f.gancho.value=d.pg;b.parentElement.querySelectorAll('[data-pg]').forEach(x=>x.setAttribute('aria-pressed',x===b))}return true}
+  if(d.runp){runPrompt(d.runp);return true}
+  if(d.copyao){copy($('#ao-'+d.copyao)?.dataset.txt||'');return true}
+  const A={demoOn:()=>setDemo(true),demoOff:()=>setDemo(false),gNovo:()=>{gOpen=true;render();$('#g-url')?.focus()},gFechar:()=>{gOpen=false;render()},gLer,mEstr,mGerarTodas,mRev,mCopiar:()=>copy(mesTexto()),mCsv,wGerarIA,wDesIA,wLegIA,pGanchos:()=>postIA('ganchos'),pDesenv:()=>postIA('desenv'),pLegenda:()=>postIA('legenda'),vozIA};
+  if(d.act&&A[d.act]){A[d.act]();return true}
+  return false;
+}
+function inputV4(t){
+  if(t.form?.id==='fSave'&&t.name){gForm[t.name]=t.value;return true}
+  if(t.dataset.mf){const M_=mesObj(mesK);M_[t.dataset.mf]=t.type==='checkbox'?t.checked:t.value;save();return true}
+  if(t.dataset.mw){const s=mesObj(mesK).semanas[+t.dataset.i];if(s){s[t.dataset.mw]=t.value;save()}return true}
+  if(t.dataset.gest){const g=S.guardados.find(x=>x.id===t.dataset.gest);if(g){g.estado=t.value;save();render()}return true}
+  return false;
+}
+function submitV4(e,f){
+  if(f.id==='fSave'){e.preventDefault();const g=gForm;if(!(g.legenda.trim()||g.texto.trim()||g.notas.trim())){toast('Cola pelo menos a legenda ou o texto da publicação');return true}
+    const n={id:uid(),url:g.url.trim(),autor:g.autor.trim(),tipo:g.tipo,legenda:g.legenda.trim(),texto:g.texto.trim(),notas:g.notas.trim(),estado:'Novo',analise:'',data:Date.now()};
+    S.guardados.unshift(n);gForm={url:'',autor:'',tipo:'Reel',legenda:'',texto:'',notas:''};gOpen=false;gFiltro='todos';save();render();
+    if(e.submitter?.value==='1')gIdeate(n.id);else toast('Publicação guardada');return true}
+  if(f.id==='fIdea'){e.preventDefault();const i=S.ideias.find(x=>x.id===f.dataset.id);const fd=new FormData(f);
+    Object.assign(i,{texto:fd.get('texto').trim()||i.texto,angulo:fd.get('angulo').trim(),formato:fd.get('formato'),objetivo:fd.get('objetivo'),pilar:fd.get('pilar'),prioridade:fd.get('prioridade'),estado:fd.get('estado'),origem:fd.get('origem').trim(),ganchos:fd.get('ganchos').split('\n').map(x=>x.trim()).filter(Boolean)});
+    save();dlg.close();render();toast('Ideia guardada');return true}
+  if(f.id==='fIdeia'){e.preventDefault();const v=$('#novaIdeia').value.trim();if(!v)return true;S.ideias.unshift(normI({texto:v,prioridade:$('#novaPri').value,origem:'Escrita por mim'}));save();render();toast('Ideia guardada');return true}
+  return false;
 }
 
 /* ---------- render & routing ---------- */
-const V={inicio:vInicio,semana:vSemana,marca:vMarca,estrategia:vEstrategia,plano:vPlano,estudio:vEstudio,ia:vIA,biblioteca:vBiblioteca};
+const V={inicio:vInicio,mes:vMes,semana:vSemana,plano:vPlano,guardados:vGuardados,biblioteca:vBiblioteca,estudio:vEstudio,marca:vMarca,estrategia:vEstrategia,ia:vIA};
 const cur=()=>{const h=location.hash.slice(1);return V[h]?h:'inicio'};
 function render(){
   const c=cur();
   $('#nav').innerHTML=VIEWS.map(([k,l])=>`<a href="#${k}" ${k===c?'aria-current="page"':''}>${SVG(ICONS[k])}<span>${l}</span></a>`).join('');
-  main.innerHTML=(S.sample?`<div class="sample noprint"><span>Estás a ver um exemplo preenchido (uma nutricionista fictícia). Explora à vontade.</span><button class="btn sm" data-act="clear">Limpar e começar o meu</button></div>`:'')+`<div class="view">${V[c]()}</div>`;
+  $('#demoBtn').textContent=demo?'Sair do exemplo':'Ver exemplo';aiBadge();
+  main.innerHTML=(demo?`<div class="sample noprint"><span>Estás a ver um exemplo (uma nutricionista fictícia). Nada do que mudares aqui fica guardado.</span><button class="btn sm" data-act="demoOff">Voltar aos meus dados</button></div>`:'')+`<div class="view">${V[c]()}</div>`;
 }
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 
@@ -595,6 +1075,7 @@ function addFromOut(o){const w=week(wk);const used=new Set(w.posts.map(p=>p.dia)
   w.posts.push({id:uid(),dia:d,formato:o.formato||'Reel',pilar:'',objetivo:o.objetivo||'Alcance',tema:o.tema||'',gancho,desenv:first.length>1?o.texto:'',cta:'',estado:'Por desenvolver',check:[]});save();toast(`Adicionada ao plano de ${DIAS_L[d]}`)}
 document.addEventListener('click',e=>{
   const b=e.target.closest('button,[data-edit]');if(!b)return;const d=b.dataset;
+  if(clickV4(b,d))return;
   if(d.mstep!=null){mStep=+d.mstep;render();scrollTo(0,0);return}
   if(d.chip){const k=d.chip,v=d.v,m=M();if(d.mode==='set')m[k]=m[k]===v?'':v;else{const L=lista(m[k]);const i=L.findIndex(x=>x.toLowerCase()===v.toLowerCase());i<0?L.push(v):L.splice(i,1);m[k]=L.join(', ')}if(S.sample)S.sample=false;save();render();return}
   if(d.wstep!=null){wiz.step=+d.wstep;if(wiz.step===3)wiz.props.forEach(p=>{if(!p.desenv)p.desenv=estrutura(p)});render();scrollTo(0,0);return}
@@ -603,15 +1084,15 @@ document.addEventListener('click',e=>{
   if(d.wnova!=null){const i=+d.wnova,o=wiz.props[i];wiz.props[i]=novaProp(o.objetivo,i+Math.floor(Math.random()*5),o.dia);render();return}
   if(d.wmais!=null){const p=wiz.props[+d.wmais];const pool=[...new Set([...GANCHOS[p.objetivo],...GANCHOS.Alcance,...GANCHOS.Autoridade])].map(g=>fill(g,p.assunto)).filter(g=>!p.opcoes.includes(g));p.opcoes=[...p.opcoes,...shuffle(pool).slice(0,3)].slice(-6);render();return}
   if(d.wg!=null){wiz.props[+d.wg].gancho=d.v;render();return}
-  if(d.edit){editPost(d.edit);return}
-  if(d.newday!=null){editPost(null,+d.newday);return}
+  if(d.edit){if(d.k)wk=d.k;editPost(d.edit);return}
+  if(d.newday!=null){if(d.k)wk=d.k;editPost(null,+d.newday);return}
   if(d.wk!=null){wk=d.wk==='0'?thisWeek():keyOf(addDays(parseKey(wk),+d.wk));render();return}
   if(d.mode){planMode=d.mode;render();return}
   if(d.move){const p=week(wk).posts.find(x=>x.id===d.move);p.estado=ESTADOS[Math.max(0,Math.min(3,ESTADOS.indexOf(p.estado)+ +d.d))];save();render();return}
   if(d.delpost){const w=week(wk),i=w.posts.findIndex(x=>x.id===d.delpost),[p]=w.posts.splice(i,1);save();dlg.close();render();toast('Publicação eliminada',()=>w.posts.splice(i,0,p));return}
   if(d.dup){const w=week(wk),p=w.posts.find(x=>x.id===d.dup);w.posts.push({...p,id:uid(),estado:'Por desenvolver',check:[]});save();dlg.close();render();toast('Publicação duplicada');return}
   if(d.tool){tool=d.tool;lastOut=[];render();return}
-  if(d.keep!=null){const o=lastOut[+d.keep];S.ideias.unshift({id:uid(),texto:o.texto,fav:false,data:Date.now()});save();toast('Guardada na biblioteca');return}
+  if(d.keep!=null){const o=lastOut[+d.keep];S.ideias.unshift(normI({texto:o.texto,formato:o.formato||'',objetivo:o.objetivo||'',origem:'Estúdio'}));save();toast('Guardada no banco de ideias');return}
   if(d.toplan!=null){addFromOut(lastOut[+d.toplan]);return}
   if(d.copyout!=null){copy(lastOut[+d.copyout].texto);return}
   if(d.copyp){copy(fillPrompt(PROMPTS.find(p=>p[0]===d.copyp)[2]));return}
@@ -625,7 +1106,7 @@ document.addEventListener('click',e=>{
   const act=d.act;if(!act)return;
   if(act==='analisar'){const a=analisarVoz(M().legendas);if(!a){toast('Cola primeiro alguns textos teus');return}const old=M().voz;M().voz=guiaVoz(a);save();render();toast('Guia de voz criado a partir dos teus textos',old?()=>{M().voz=old}:null);return}
   if(act==='wGerar'){wiz.step=1;wiz.saved=false;gerarProps();render();scrollTo(0,0);return}
-  if(act==='wGuardar'){const w=week(wk);if(wiz.foco||!w.foco)w.foco=wiz.foco||PRIOS.find(p=>p[0]===wiz.prio)[1];wiz.props.forEach(p=>w.posts.push({id:uid(),dia:p.dia,formato:p.formato,pilar:p.pilar,objetivo:p.objetivo,tema:p.tema,gancho:p.gancho||p.tema,desenv:p.desenv,cta:p.cta,estado:'Por desenvolver',check:p.gancho?['Gancho escrito'].filter(c=>CHECK[p.formato].includes(c)):[]}));wiz.saved=true;save();render();toast(`${wiz.props.length} publicações adicionadas ao plano`);return}
+  if(act==='wGuardar'){const w=week(wk);if(wiz.foco||!w.foco)w.foco=wiz.foco||PRIOS.find(p=>p[0]===wiz.prio)[1];wiz.props.forEach(p=>w.posts.push({id:uid(),wid:p.wid=p.wid||uid(),ideia:p.ideia||'',legenda:p.legenda||'',stories:'',dia:p.dia,formato:p.formato,pilar:p.pilar,objetivo:p.objetivo,tema:p.tema,gancho:p.gancho||p.tema,desenv:p.desenv,cta:p.cta,estado:'Por desenvolver',check:p.gancho?['Gancho escrito'].filter(c=>CHECK[p.formato].includes(c)):[]}));wiz.props.forEach(p=>{const i=S.ideias.find(x=>x.id===p.ideia);if(i)i.estado='Planeada'});wiz.saved=true;save();render();toast(`${wiz.props.length} publicações adicionadas ao plano`);return}
   if(act==='wPrompt'){copy(promptLegendas());return}
   if(act==='wNova'){wiz={step:0,prio:wiz.prio,foco:'',n:wiz.n,props:[],saved:false};render();return}
   if(act==='addPilar'){S.pilares.push({id:uid(),nome:'Novo pilar',desc:'',cor:CORES[S.pilares.length%CORES.length]});save();render()}
@@ -633,11 +1114,10 @@ document.addEventListener('click',e=>{
   if(act==='copyPrev'){const prev=S.semanas[keyOf(addDays(parseKey(wk),-7))];week(wk).posts=prev.posts.map(p=>({...p,id:uid(),tema:'',gancho:'',desenv:'',cta:'',estado:'Por desenvolver',check:[]}));save();render();toast('Estrutura copiada: dias, formatos, pilares e objetivos')}
   if(act==='print'){try{window.print()}catch(err){}toast('Se a janela de impressão não abrir, abre a aplicação no navegador')}
   if(act==='copyCtx')copy(contexto());
-  if(act==='clear')openDlg(`<header><h2>Começar do zero?</h2><button class="btn sm ghost" data-close>Cancelar</button></header><p>O exemplo da nutricionista é apagado e ficas com a aplicação vazia, pronta para o teu negócio.</p><div class="row"><button class="btn pri" data-act="doClear">Sim, começar o meu</button></div>`);
-  if(act==='doClear'){S=blank();save();dlg.close();location.hash='#marca';render()}
-  if(act==='doReset'){S=blank();save();dlg.close();location.hash='#inicio';render();toast('Todos os dados foram apagados')}
+  if(act==='doReset'){real=S=blank();demo=false;save();dlg.close();location.hash='#inicio';render();toast('Todos os dados foram apagados')}
 });
 document.addEventListener('input',e=>{const t=e.target;
+  if(inputV4(t))return;
   if(t.form?.id==='fMarca'){M()[t.name]=t.value;S.sample&&(S.sample=false);save();return}
   if(t.id==='foco'){week(wk).foco=t.value;save();return}
   if(t.id==='wFoco'){wiz.foco=t.value;return}
@@ -647,28 +1127,29 @@ document.addEventListener('input',e=>{const t=e.target;
   if(t.id==='libQ'){libQ=t.value;const pos=t.selectionStart;render();const n=$('#libQ');n.focus();n.setSelectionRange(pos,pos)}
 });
 document.addEventListener('submit',e=>{const f=e.target;
+  if(submitV4(e,f))return;
   if(f.id==='fTool'){e.preventDefault();lastOut=TOOLS[tool].run(Object.fromEntries(new FormData(f)));$('#out').innerHTML=outHtml()}
-  if(f.id==='fIdeia'){e.preventDefault();const v=$('#novaIdeia').value.trim();if(!v)return;S.ideias.unshift({id:uid(),texto:v,fav:false,data:Date.now()});save();render();toast('Ideia guardada')}
   if(f.id==='fMarca')e.preventDefault();
 });
 
 /* ---------- cópia de segurança ---------- */
 $('#bkBtn').onclick=()=>{
-  const data=JSON.stringify(S);
+  const data=JSON.stringify(real);
   openDlg(`<header><h2>Cópia de segurança</h2><button class="btn sm ghost" data-close>Fechar</button></header>
-  <p class="small muted">Os teus dados ficam guardados só neste navegador e neste dispositivo. Exporta uma cópia de vez em quando, ou para continuar noutro computador ou no telemóvel.</p>
+  <p class="small muted">${DBDOC?'Os teus dados ficam guardados na tua conta Claude, só para ti, e neste navegador.':'Os teus dados ficam guardados neste navegador e neste dispositivo.'} Exporta uma cópia de vez em quando, para teres sempre uma versão tua.</p>${demo?'<p class="small">A cópia guarda os teus dados, não o exemplo.</p>':''}
   <div class="row"><button class="btn pri" id="bkDown">Descarregar ficheiro</button><button class="btn" id="bkCopy">${SVG(I_COPY)} Copiar código</button></div>
   <label for="bkIn">Restaurar uma cópia<small>Escolhe o ficheiro ou cola o código. Substitui os dados atuais.</small><input type="file" id="bkFile" accept=".json,application/json" aria-label="Ficheiro de cópia"><textarea id="bkIn" rows="3" placeholder="Cola aqui o código"></textarea></label>
   <div class="row" style="justify-content:space-between"><button class="btn" id="bkRestore">Restaurar</button><button class="btn ghost" id="bkReset">Apagar todos os dados</button></div><p class="small" id="bkMsg" role="status"></p>`);
   $('#bkCopy').onclick=()=>copy(data);
-  $('#bkDown').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=`plano-conteudos-${keyOf(new Date())}.json`;document.body.appendChild(a);a.click();a.remove();$('#bkMsg').textContent='Se o ficheiro não descarregar, usa "Copiar código".'}catch(err){$('#bkMsg').textContent='Não foi possível descarregar. Usa "Copiar código".'}};
+  $('#bkDown').onclick=async()=>{const ok=await baixar(`plano-conteudos-${keyOf(new Date())}.json`,data,'application/json');$('#bkMsg').textContent=ok?'':'Não foi possível descarregar. Usa "Copiar código".'};
   $('#bkFile').onchange=async ev=>{const f=ev.target.files[0];if(f)$('#bkIn').value=await f.text()};
-  $('#bkRestore').onclick=()=>{try{const o=JSON.parse($('#bkIn').value);if(!o||!o.marca||!Array.isArray(o.pilares)||!o.semanas)throw 0;S={...blank(),...o,sample:false};save();dlg.close();render();toast('Cópia restaurada')}catch(err){$('#bkMsg').textContent='Este código não é uma cópia válida desta aplicação.'}};
+  $('#bkRestore').onclick=()=>{try{const o=JSON.parse($('#bkIn').value);if(!o||!o.marca||!Array.isArray(o.pilares)||!o.semanas)throw 0;real=S=norm(o);demo=false;save();dlg.close();render();toast('Cópia restaurada')}catch(err){$('#bkMsg').textContent='Este código não é uma cópia válida desta aplicação.'}};
   $('#bkReset').onclick=()=>openDlg(`<header><h2>Apagar tudo?</h2><button class="btn sm ghost" data-close>Cancelar</button></header><p>Marca, pilares, planos e ideias são apagados deste navegador. Não dá para desfazer, a não ser que tenhas uma cópia.</p><div class="row"><button class="btn pri" data-act="doReset">Apagar todos os dados</button></div>`);
 };
 
-if(S.sample&&!S.marca.voz)S.marca.voz=guiaVoz(analisarVoz(S.marca.legendas));
-save();render();
+$('#demoBtn').onclick=()=>setDemo(!demo);
+$('#busyStop').onclick=()=>{stopAll=true;busyCtl?.abort()};
+savedLabel();render();aiInit();dbInit();
 }
 </script>
 </body>
